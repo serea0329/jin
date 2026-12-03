@@ -1,0 +1,1569 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>하루매출 · PC 미리보기</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{color-scheme:light;font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;color:#173c31;background:#f5f5ee;font-variant-numeric:tabular-nums}
+    body{margin:0;background:radial-gradient(ellipse at 68% 45%,#e8eddd 0%,transparent 53%),#f5f5ee}
+    button{font:inherit;cursor:pointer}
+    button:focus-visible{outline:3px solid #59865a;outline-offset:3px}
+    .stage{max-width:1030px;margin:auto;min-height:100vh;display:grid;grid-template-columns:minmax(280px,338px) minmax(365px,438px);grid-template-rows:1fr auto auto 1fr;grid-template-areas:". screen" "intro screen" "actions screen" ". screen";align-items:center;justify-content:center;gap:0 clamp(35px,7vw,95px);padding:20px 28px}
+    .intro{grid-area:intro}.actions{grid-area:actions;align-self:start}
+    .date{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:650;color:#466753;margin:0}
+    .date svg,.control svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    h1{font-size:clamp(34px,4.2vw,52px);line-height:1.13;letter-spacing:-.065em;margin:14px 0 11px;font-weight:770}
+    .intro p:last-child{color:#4c6255;font-size:15px;line-height:1.65;margin:0 0 22px;word-break:keep-all}
+    .card{border:1px solid #d9e0d2;background:#fffef9;border-radius:19px;padding:18px 20px}
+    .card h2{font-size:13px;font-weight:650;letter-spacing:-.02em;margin:0;color:#45634e}
+    .amount{font-size:35px;font-weight:750;letter-spacing:-.055em;line-height:1.25;margin:3px 0 13px;color:#000}
+    .amount small{font-size:18px;margin-left:3px}
+    dl{margin:0;padding:11px 0;border-block:1px solid #e5e9df;font-size:13px}
+    dl div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0}
+    dt{color:#5a6a5c}dd{font-weight:700;margin:0;color:#b42332}
+    .control{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;min-height:40px;font-size:13px;font-weight:650}
+    .fill{border:0;background:#20513e;color:white;margin:14px 0 0;width:100%;min-height:44px;font-size:14px}
+    .control:hover{filter:brightness(.94)}
+    .actions .hint{font-size:12px;color:#5b6b5c;margin:7px 0 0;text-align:center}
+    .tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:13px}
+    .tools button{border:0;color:#38513e;background:transparent;padding:5px 3px}
+    .tools .red{color:#9c403b}
+    .screen{grid-area:screen;width:100%;background:#253b31;padding:6px;border:1px solid #344e3f;border-radius:25px;box-shadow:0 20px 56px #20372220,0 3px 7px #20372216;overflow:hidden}
+    iframe{display:block;width:100%;height:clamp(600px,calc(100vh - 57px),844px);height:clamp(600px,calc(100dvh - 57px),844px);border:0;border-radius:18px;background:#f7f8f4}
+    .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+    @media(max-width:780px){
+      .stage{display:grid;grid-template-columns:minmax(0,490px);grid-template-rows:auto auto auto;grid-template-areas:"intro" "screen" "actions";padding:16px 12px 26px;gap:16px}
+      h1{font-size:29px;margin:4px 0}.intro p:last-child{font-size:13px;margin:3px 0 0}.date{font-size:12px}
+      .screen{padding:3px;border-radius:17px}iframe{border-radius:13px;height:min(795px,86vh);min-height:555px}
+      .card{padding:15px 18px}.amount{font-size:28px}.actions{width:100%}
+    }
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <header class="intro">
+      <p class="date"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M4 11h16"/></svg>2026년 12월 15일 (화) 기준 예시</p>
+      <h1>하루매출<br>미리보기</h1>
+      <p>달력의 검은 금액은 입력한 매출, 빨간 금액은 그날 필요한 매출입니다. 평일 공휴일도 날짜를 눌러 ‘쉬는 날’로 지정할 수 있습니다.</p>
+    </header>
+    <section class="screen" aria-label="안드로이드 앱 화면"><iframe id="app-screen" title="직접 조작하는 하루매출 앱" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,viewport-fit=cover&quot;&gt;
+&lt;meta name=&quot;theme-color&quot; content=&quot;#f7f8f4&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27;; style-src &#x27;self&#x27; file: &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; file: data:; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;하루매출&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --canvas: #f7f8f4; --card: #fff; --ink: #192d25; --muted: #53675e;
+  --pine: #173e34; --forest: #215744; --line: #dce2d8; --mint: #edf4e8; --lime: #d1ed9e;
+  --actual: #000; --forecast: #b42332;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, Roboto, &quot;Noto Sans KR&quot;, &quot;Malgun Gothic&quot;, sans-serif;
+  color: var(--ink); font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent;
+}
+html, body { margin: 0; min-height: 100%; background: var(--canvas); }
+body { line-height: 1.4; }
+h1, h2, h3, p { margin: 0; }
+button, select, input { font: inherit; color: inherit; touch-action: manipulation; }
+button { cursor: pointer; border: 0; background: none; padding: 0; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #51885e; outline-offset: 2px; }
+button:disabled { cursor: default; }
+button:not(:disabled):active { filter: brightness(.93); }
+[hidden] { display: none !important; }
+.symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+#home { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.ico { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.page, .action-inner { max-width: 600px; margin: 0 auto; padding-inline: clamp(14px, 4.4vw, 25px); }
+.page { width: 100%; padding-top: 11px; padding-bottom: 12px; }
+.brand-row, .month-row, .hero-top, .calendar-heading, .sheet-heading, .choose-date, .presets, .sheet-controls, .confirm-row &gt; div {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.brand-row { min-height: 43px; }
+h1 { display: inline-flex; align-items: center; gap: 9px; font-size: 21px; letter-spacing: -1.25px; font-weight: 800; }
+.brand-icon { width: 34px; height: 34px; background: var(--pine); color: #e3f4c4; display: grid; place-items: center; border-radius: 11px; }
+.brand-icon .ico { width: 24px; height: 24px; stroke-width: 1.8; }
+.calc-link, .month-return, .goal-action { display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-weight: 650; }
+.calc-link { padding: 8px 12px; min-height: 40px; font-size: 13px; background: var(--card); border: 1px solid var(--line); border-radius: 13px; }
+.calc-link .ico { width: 16px; height: 16px; }
+.branch-bar { display: flex; gap: 6px; align-items: center; margin-top: 7px; padding: 3px 5px 3px 12px; border: 1px solid var(--line); border-radius: 13px; background: var(--card); }
+.branch-bar label { font-size: 12px; color: var(--muted); }
+.branch-bar select { flex: 1; min-width: 0; border: 0; background: transparent; padding: 5px 2px; font-size: 14px; font-weight: 700; min-height: 38px; text-overflow: ellipsis; }
+.branch-add,.branch-edit { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 9px; }
+.branch-add { gap: 3px; padding: 0 9px; color: var(--forest); background: #edf4e9; font-size: 13px; font-weight: 700; }
+.branch-edit { width: 36px; color: var(--muted); }
+.branch-bar .ico { width: 16px; height: 16px; }
+.month-row { margin: 13px 0 8px; min-height: 44px; gap: 8px; }
+.month-row h2 { font-size: clamp(22px,6vw,27px); letter-spacing: -1.25px; line-height: 1.2; }
+.month-return { min-height: 36px; padding-inline: 9px; font-size: 12px; border-radius: 10px; background: #e9ede5; }
+.arrows { display: flex; align-items: center; margin-left: auto; }
+.icon-button, .round-btn { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; }
+.icon-button:disabled { opacity: .3; }
+.arrows .ico { width: 18px; height: 18px; }
+.hero { background: var(--pine); color: white; padding: 15px 18px 16px; border-radius: 21px; }
+.hero-caption { display: flex; align-items: center; gap: 7px; font-size: 13px; color: #e3ecdf; font-weight: 600; }
+.hero-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); }
+.goal-action { padding: 5px 9px; min-height: 32px; border-radius: 9px; color: #e7f1de; background: #315649; font-size: 12px; }
+.goal-action .ico { width: 13px; height: 13px; }
+.hero-value { margin: 3px 0 9px; font-size: clamp(30px,8.4vw,42px); font-weight: 750; line-height: 1.18; letter-spacing: -1.6px; overflow-wrap: anywhere; }
+.hero-value.small { font-size: clamp(23px,6.9vw,34px); }
+.start-goal { display: inline-flex; align-items: center; gap: 10px; color: #e5f4ce; font-size: clamp(24px,6.6vw,30px); font-weight: 710; letter-spacing: -1px; min-height: 47px; margin: 3px 0 7px; }
+.start-goal .ico { padding: 3px; width: 23px; height: 23px; border: 1px solid #718b73; border-radius: 50%; }
+.amount-unit { display: inline-block; margin-left: 3px; font-size: .58em; font-weight: 550; letter-spacing: -.05em; }
+.progress-row { display: flex; align-items: center; gap: 9px; height: 15px; }
+progress { display: block; flex: 1; width: 0; height: 5px; border: 0; border-radius: 20px; appearance: none; -webkit-appearance: none; overflow: hidden; background: #426156; }
+progress::-webkit-progress-bar { background: #426156; border-radius: 20px; }
+progress::-webkit-progress-value { background: var(--lime); border-radius: 20px; }
+.progress-row &gt; span { font-size: 11px; color: #e1f1ce; font-weight: 700; line-height: 1; }
+.totals { display: grid; grid-template-columns: 1fr 1fr; margin-top: 10px; padding: 8px 12px; background: #eef3e9; border-radius: 10px; color: #253e31; }
+.totals &gt; div { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+.totals &gt; div + div { padding-left: 14px; border-left: 1px solid #c9d6c6; }
+.totals span { font-size: 11.5px; color: #4f6759; }
+#sales-total { color: var(--actual); }
+.totals strong { font-size: clamp(13px,3.7vw,17px); font-weight: 650; overflow-wrap: anywhere; letter-spacing: -.4px; }
+.daily { display: flex; align-items: center; gap: 10px; margin: 9px 0 14px; padding: 10px 12px; background: #eaf0df; border: 1px solid #dce5cc; border-radius: 15px; min-height: 60px; }
+.daily-icon { flex: 0 0 auto; display: grid; place-items: center; width: 32px; height: 32px; color: #477347; background: #dbe8cb; border-radius: 10px; }
+.daily-icon .ico { width: 20px; height: 20px; }
+.daily-text { flex: 1; min-width: 0; }
+.daily h3 { font-size: 13px; letter-spacing: -.4px; }
+.daily p { margin-top: 2px; font-size: 11px; color: #516747; }
+.daily &gt; strong { color: var(--forecast); font-size: clamp(14px,4.4vw,21px); font-weight: 750; letter-spacing: -.65px; text-align: right; max-width: 53%; overflow-wrap: anywhere; }
+.daily &gt; strong.small { font-size: 13px; }
+.calendar { padding: 15px 12px 13px; border: 1px solid var(--line); border-radius: 19px; background: var(--card); }
+.calendar-heading h3 { font-size: 17px; font-weight: 750; letter-spacing: -.7px; }
+.currency-unit { color: var(--muted); font-size: 11px; }
+.legend, .legend span { display: flex; align-items: center; }
+.legend { gap: 13px; margin: 5px 0 10px; font-size: 11px; color: var(--muted); }
+.legend span { gap: 4px; }
+.swatch { display: inline-block; width: 8px; height: 8px; border-radius: 3px; }
+.actual-swatch { background: var(--actual); }
+.plan-swatch { background: var(--forecast); }
+.actual-key { color: var(--actual); }
+.plan-key { color: var(--forecast); }
+.calendar { --columns: 7; }
+.calendar.weekdays-only { --columns: 5; }
+.weekdays-only .weekend-head { display: none; }
+.week-labels, .days { display: grid; grid-template-columns: repeat(var(--columns),minmax(0,1fr)); gap: 4px; }
+.week-labels { color: var(--muted); text-align: center; font-size: 11.5px; font-weight: 650; padding-bottom: 5px; }
+.day, .blank { min-width: 0; min-height: 50px; border-radius: 9px; }
+.day { display: flex; align-items: center; flex-direction: column; justify-content: flex-start; gap: 2px; padding: 4px 0; position: relative; border: 1px solid #e2e7df; background: #f9faf7; }
+.day.actual { background: #e8f3e7; border-color: #d1e4cf; }
+.day.past { border-color: #ecefe9; background: #fcfcfa; }
+.day-number { display: grid; place-items: center; min-width: 21px; height: 21px; border-radius: 7px; color: #34483d; font-size: 14px; font-weight: 660; line-height: 1; }
+.day-value { font-size: clamp(10px,2.85vw,13px); letter-spacing: -.25px; font-weight: 530; color: #445b4b; line-height: 1.3; white-space: nowrap; }
+.day-value.dense { font-size: clamp(9px,2.47vw,11.5px); letter-spacing: -.4px; max-width: 100%; white-space: normal; }
+.day .day-value { margin-top: auto; }
+.day.actual .day-value { color: var(--actual); }
+.day.plan .day-value { color: var(--forecast); }
+.day.actual .day-value,.day.plan .day-value { font-weight: 720; }
+.day.empty .day-value { color: #79867b; }
+.blank { background: repeating-linear-gradient(135deg,#fafbf8 0 5px,#f4f6f1 5px 6px); }
+.weekend-switch { display: inline-flex; gap: 5px; align-items: center; font-size: 12px; min-height: 29px; color: var(--muted); cursor: pointer; }
+.weekend-switch input { width: 15px; height: 15px; margin: 0; accent-color: var(--forest); }
+.legend { flex-wrap: wrap; gap: 3px 10px; }
+.legend .currency-unit { margin-left: auto; }
+.week-labels .sunday { color: #a63834; } .week-labels .saturday { color: #365f92; }
+.day.red-day { color: #a63834; background: #fff3ef; border-color: #f0dfd9; }
+.day.blue-day { color: #365f92; background: #f3f6fa; border-color: #e1e7f0; }
+.day.red-day .day-number,.day-holiday { color: #a63834; }
+.day.blue-day .day-number { color: #365f92; }
+.day-holiday,.off-label { font-size: 10px; line-height: 1.15; max-width: 100%; padding-inline: 1px; overflow-wrap: anywhere; }
+.off-label { border-radius: 4px; color: #564f44; background: #e9e5dc; padding: 2px 3px; font-weight: 600; }
+.day.off-day { border-style: dashed; }
+.day.today { background: var(--forest); border-color: var(--forest); }
+.day.today .day-number { color: white; }
+.day.today.red-day .day-number,.day.today .day-holiday { color: #ffb9b6; }
+.day.today.blue-day .day-number { color: #b8ddff; }
+.day.today .off-label { background: transparent; color: #e2efdf; }
+.day.today.empty .day-value { color: #d6e8da; }
+.day.today.plan .day-value { color: #ffaaa7; }
+.day.today.actual .day-value { -webkit-text-stroke: 1px #b8ddbf; paint-order: stroke fill; }
+.calendar:not(.weekdays-only) .day-value.dense { font-size: clamp(8px,2.3vw,11px); }
+.month-holidays { display: flex; flex-wrap: wrap; gap: 3px 10px; margin-top: 9px; padding-top: 7px; border-top: 1px solid #ede8e2; color: #943d36; font-size: 11px; }
+.month-holidays &gt; span::before { content: &quot;•&quot;; margin-right: 4px; }
+.holiday-coverage { margin-top: 6px; color: var(--muted); font-size: 11px; }
+.action-bar { margin-top: auto; background: var(--canvas); border-top: 1px solid var(--line); }
+.action-inner { padding-block: 9px 11px; }
+.primary { width: 100%; min-height: 46px; background: var(--pine); color: white; border-radius: 13px; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.primary .ico { width: 17px; height: 17px; }
+.primary:disabled { background: #e0e5dd; color: #66716a; }
+.error-banner { color: #913f2a; background: #fff0e9; padding: 10px; border-radius: 8px; margin: 6px 0; font-size: 13px; }
+body.sheet-open { overflow: hidden; }
+.shade { position: fixed; inset: 0; background: rgba(18,32,24,.42); z-index: 5; display: flex; justify-content: center; align-items: flex-end; }
+.sheet { background: #fffefa; border-radius: 24px 24px 0 0; width: 100%; max-width: 550px; overflow-y: auto; overscroll-behavior: contain; max-height: 96vh; max-height: 96dvh; padding: 8px 17px 15px; box-shadow: 0 -5px 35px #1b31211a; }
+.handle { display: block; background: #cfd5c9; width: 34px; height: 4px; border-radius: 3px; margin: 1px auto 9px; }
+.sheet-heading { gap: 10px; min-height: 47px; }
+.kicker { color: #55715b; font-size: 12px; font-weight: 650; }
+.sheet-heading h2 { font-size: 23px; font-weight: 750; letter-spacing: -1.2px; }
+.round-btn { background: #eff2eb; width: 39px; height: 39px; border-radius: 50%; }
+.round-btn .ico { width: 18px; }
+.choose-date { margin-top: 7px; gap: 8px; font-size: 12px; color: var(--muted); }
+.choose-date select { flex: 1; padding: 8px; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; background: white; }
+.day-off-control { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; margin-top: 4px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; font-weight: 650; cursor: pointer; }
+.day-off-control input { width: 19px; height: 19px; margin: 0; accent-color: var(--forest); }
+.off-note { color: var(--ink); background: #f3f1eb; border-radius: 10px; padding: 12px; margin: 10px 0; font-size: 13px; }
+.sheet-heading &gt; div { min-width: 0; overflow-wrap: anywhere; }
+.round-btn { flex-shrink: 0; }
+.name-label { display: block; font-size: 13px; margin: 14px 0 5px; font-weight: 650; }
+#branch-name { width: 100%; border: 1px solid #a6b9aa; border-radius: 10px; padding: 11px; background: white; color: var(--ink); }
+.branch-note { color: #963c26; font-size: 12px; margin: 4px 0 7px; min-height: 17px; }
+.readout { margin: 10px 0 8px; padding: 12px 15px; border: 1px solid #d5e2cf; background: #edf3e6; border-radius: 15px; text-align: right; }
+.expr-line { min-height: 18px; color: var(--muted); font-size: 12px; letter-spacing: .1px; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+.number-line { color: var(--actual); font-size: clamp(30px,8.7vw,40px); font-weight: 740; letter-spacing: -1.3px; overflow-wrap: anywhere; line-height: 1.2; margin-block: 3px; }
+.number-line.small { font-size: clamp(21px,6.8vw,31px); }
+.won-reading { color: var(--pine); font-size: 16px; font-weight: 650; line-height: 1.4; min-height: 1.4em; margin-bottom: 4px; word-break: keep-all; overflow-wrap: anywhere; }
+.calc-note { color: #526754; min-height: 17px; font-size: 11.5px; }
+.calc-note.error { color: #963c26; }
+.calc-note.forecast-ink { color: var(--forecast); }
+.calc-note.actual-ink { color: var(--actual); }
+.presets, .sheet-controls { gap: 7px; }
+.presets &gt; button { flex: 1; min-height: 35px; border: 1px solid var(--line); background: #f8faf5; border-radius: 9px; font-size: 12px; font-weight: 600; color: #48644c; }
+.keypad { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; margin: 10px 0; }
+.keypad button { display: grid; place-items: center; min-height: clamp(43px,6.5vh,55px); border-radius: 11px; background: #f0f2ed; font-size: 23px; font-weight: 540; }
+.keypad .ico { width: 22px; height: 22px; }
+.keypad .operator { background: #e3ecdb; color: #2a553a; }
+.keypad .utility { background: #e7eae4; font-size: 19px; }
+.keypad .equals { background: #cbe7a6; color: var(--pine); grid-row: span 2; }
+.sheet-controls .primary { flex: 1; }
+.delete-button, .confirm-row button { min-height: 44px; display: inline-flex; justify-content: center; align-items: center; gap: 4px; border-radius: 10px; background: #f4ede6; padding: 0 11px; color: #834b39; font-size: 13px; font-weight: 650; }
+.delete-button .ico { width: 16px; height: 16px; }
+.confirm-row { background: #f8eee8; padding: 11px; border-radius: 11px; text-align: center; }
+.confirm-row strong { font-size: 14px; }
+.confirm-row &gt; div { justify-content: center; gap: 9px; margin-top: 5px; }
+.confirm-row button { background: white; min-width: 80px; }
+#confirm-delete { color: white; background: #884b37; }
+.toast { position: fixed; bottom: 79px; z-index: 10; left: 50%; transform: translateX(-50%); width: max-content; max-width: 90%; text-align: center; border-radius: 12px; background: #253b30; color: white; padding: 9px 14px; font-size: 13px; box-shadow: 0 3px 14px #132c2020; pointer-events: none; }
+@media (min-width: 500px) { .day,.blank { min-height: 57px; } .day-value { font-size: 13px; } .hero { padding: 19px 22px; } }
+@media (max-width: 350px) {
+  .page,.action-inner { padding-inline: 10px; } .calendar { padding-inline: 8px; }
+  .week-labels,.days { gap: 3px; } .daily { gap: 6px; } .hero { padding-inline: 14px; }
+}
+@media (max-height: 830px) and (orientation: portrait) {
+  .page { padding-top: 5px; } .brand-row { min-height: 39px; } .month-row { margin: 3px 0 5px; min-height: 40px; }
+  .icon-button { height: 40px; } .hero { padding: 10px 15px 11px; } .hero-value { margin: 1px 0 4px; }
+  .totals { margin-top: 6px; padding-top: 6px; } .daily { min-height: 51px; padding-block: 6px; margin: 6px 0 9px; }
+  .calendar { padding-block: 11px; } .legend { margin: 3px 0 6px; }
+  .day,.blank { min-height: 45px; } .day { gap: 2px; }
+}
+@media (max-height: 685px) and (orientation: portrait) {
+  .page { padding-bottom: 8px; }
+  .hero-value { font-size: 28px; } .hero-value.small { font-size: 23px; } .hero .goal-action { min-height: 27px; }
+  .day,.blank { min-height: 44px; } .daily { margin-block: 4px 6px; }
+}
+@media (orientation: landscape) and (min-width: 620px) and (max-height: 540px) {
+  .sheet { max-width: 900px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 18px; padding: 12px 20px; }
+  .handle { display: none; } .sheet-heading,.choose-date,.day-off-control,.off-note,.readout,.presets,.confirm-row { grid-column: 1; }
+  .branch-sheet { display: block; max-width: 550px; }
+  .keypad { grid-column: 2; grid-row: 1 / span 6; align-self: stretch; margin: 0; }
+  .sheet-controls { grid-column: 1; } .keypad button { min-height: 36px; } .presets { margin-bottom: 6px; }
+}
+
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;svg class=&quot;symbols&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; aria-hidden=&quot;true&quot;&gt;&lt;defs&gt;&lt;symbol id=&quot;i-book&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 20V7A1.5 1.5 0 0 1 5 5.5Z&quot;/&gt;&lt;path d=&quot;M7.5 3v5m9-5v5M4 10.5h16M8 17v-2m4 2v-4m4 4v-3&quot;/&gt;&lt;/symbol&gt;
+&lt;symbol id=&quot;i-calc&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;rect x=&quot;5&quot; y=&quot;2.5&quot; width=&quot;14&quot; height=&quot;19&quot; rx=&quot;3&quot;/&gt;&lt;path d=&quot;M8.5 6.8h7m-7 4.2h1m4.5 0h1m-6.5 3.5h1m4.5 0h1m-6.5 3.5h1m4.5 0h1&quot;/&gt;&lt;/symbol&gt;
+&lt;symbol id=&quot;i-left&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;m14.5 5.5-6.5 6.5 6.5 6.5&quot;/&gt;&lt;/symbol&gt;
+&lt;symbol id=&quot;i-right&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;m9.5 5.5 6.5 6.5-6.5 6.5&quot;/&gt;&lt;/symbol&gt;
+&lt;symbol id=&quot;i-edit&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;m14.5 5 4.5 4.5M4 20l4.6-1 11-11a2.1 2.1 0 0 0 0-3l-.6-.6a2.1 2.1 0 0 0-3 0l-11 11L4 20Z&quot;/&gt;&lt;/symbol&gt;
+&lt;symbol id=&quot;i-plus&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M12 5v14M5 12h14&quot;/&gt;&lt;/symbol&gt;
+&lt;symbol id=&quot;i-close&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;m6 6 12 12M18 6 6 18&quot;/&gt;&lt;/symbol&gt;
+&lt;symbol id=&quot;i-back&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M9 5.5h11a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H9L2 12l7-6.5Z&quot;/&gt;&lt;path d=&quot;m12 9 5 6m0-6-5 6&quot;/&gt;&lt;/symbol&gt;
+&lt;symbol id=&quot;i-target&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;8.8&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;4.6&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;.9&quot;/&gt;&lt;/symbol&gt;
+&lt;symbol id=&quot;i-trash&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M4.5 7h15m-12.5 0 1 13h8l1-13M9 7V4.5h6V7m-4.5 3v7m3-7v7&quot;/&gt;&lt;/symbol&gt;
+&lt;symbol id=&quot;i-tick&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;m5 12 4 4 10-10&quot;/&gt;&lt;/symbol&gt;
+&lt;symbol id=&quot;i-trend&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M4 18.5V14m5 4.5v-7m5 7V9m5 9.5v-12M4 8l5-3 5 1 5-4&quot;/&gt;&lt;/symbol&gt;&lt;/defs&gt;&lt;/svg&gt;
+&lt;div id=&quot;home&quot;&gt;
+  &lt;main class=&quot;page&quot;&gt;
+    &lt;header class=&quot;brand-row&quot;&gt;
+      &lt;h1&gt;&lt;span class=&quot;brand-icon&quot;&gt;&lt;svg class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-book&quot;&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/span&gt;하루매출&lt;/h1&gt;
+      &lt;button id=&quot;calculator&quot; class=&quot;calc-link&quot;&gt;&lt;svg class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-calc&quot;&gt;&lt;/use&gt;&lt;/svg&gt;계산기&lt;/button&gt;
+    &lt;/header&gt;
+    &lt;div class=&quot;branch-bar&quot;&gt;
+      &lt;label for=&quot;branch-select&quot;&gt;지점&lt;/label&gt;&lt;select id=&quot;branch-select&quot; aria-label=&quot;현재 지점&quot;&gt;&lt;/select&gt;
+      &lt;button id=&quot;rename-branch&quot; class=&quot;branch-edit&quot; aria-label=&quot;지점 이름 변경&quot; title=&quot;지점 이름 변경&quot;&gt;&lt;svg class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-edit&quot;&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;button id=&quot;add-branch&quot; class=&quot;branch-add&quot;&gt;&lt;svg class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-plus&quot;&gt;&lt;/use&gt;&lt;/svg&gt;지점 추가&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;month-row&quot;&gt;
+      &lt;h2 id=&quot;month-title&quot;&gt;&lt;/h2&gt;
+      &lt;button id=&quot;this-month&quot; class=&quot;month-return&quot; aria-label=&quot;이번 달로 이동&quot;&gt;이번 달&lt;/button&gt;
+      &lt;div class=&quot;arrows&quot;&gt;&lt;button id=&quot;prev-month&quot; class=&quot;icon-button&quot; aria-label=&quot;이전 달&quot;&gt;&lt;svg class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-left&quot;&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button id=&quot;next-month&quot; class=&quot;icon-button&quot; aria-label=&quot;다음 달&quot;&gt;&lt;svg class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-right&quot;&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;load-error&quot; class=&quot;error-banner&quot; role=&quot;alert&quot; hidden&gt;&lt;/div&gt;
+    &lt;section class=&quot;hero&quot; aria-label=&quot;월 목표와 누적 매출&quot;&gt;
+      &lt;div class=&quot;hero-top&quot;&gt;&lt;div class=&quot;hero-caption&quot;&gt;&lt;span class=&quot;hero-dot&quot;&gt;&lt;/span&gt;&lt;span id=&quot;hero-label&quot;&gt;목표까지 남은 금액&lt;/span&gt;&lt;/div&gt;&lt;button id=&quot;edit-goal&quot; class=&quot;goal-action&quot;&gt;&lt;svg class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-edit&quot;&gt;&lt;/use&gt;&lt;/svg&gt;&lt;span&gt;목표 설정&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+      &lt;div id=&quot;hero-value&quot; class=&quot;hero-value&quot;&gt;&lt;/div&gt;
+      &lt;button id=&quot;start-goal&quot; class=&quot;start-goal&quot; hidden&gt;월 목표 설정하기&lt;svg class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-right&quot;&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;div class=&quot;progress-row&quot;&gt;&lt;progress id=&quot;progress&quot; max=&quot;100&quot; value=&quot;0&quot; aria-label=&quot;월 목표 달성률&quot;&gt;&lt;/progress&gt;&lt;span id=&quot;percent&quot;&gt;0%&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;totals&quot;&gt;&lt;div&gt;&lt;span&gt;월 목표&lt;/span&gt;&lt;strong id=&quot;goal-total&quot;&gt;&lt;/strong&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;누적 매출&lt;/span&gt;&lt;strong id=&quot;sales-total&quot;&gt;&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;daily&quot; aria-label=&quot;하루 필요 매출&quot;&gt;
+      &lt;div class=&quot;daily-icon&quot;&gt;&lt;svg class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-target&quot;&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/div&gt;
+      &lt;div class=&quot;daily-text&quot;&gt;&lt;h3 id=&quot;daily-label&quot;&gt;하루 필요 매출&lt;/h3&gt;&lt;p id=&quot;daily-detail&quot;&gt;&lt;/p&gt;&lt;/div&gt;
+      &lt;strong id=&quot;daily-value&quot;&gt;&lt;/strong&gt;
+    &lt;/section&gt;
+    &lt;section class=&quot;calendar&quot; id=&quot;calendar&quot; aria-labelledby=&quot;calendar-title&quot;&gt;
+      &lt;div class=&quot;calendar-heading&quot;&gt;&lt;h3 id=&quot;calendar-title&quot;&gt;매출 달력&lt;/h3&gt;&lt;label class=&quot;weekend-switch&quot;&gt;&lt;input id=&quot;show-weekends&quot; type=&quot;checkbox&quot; checked&gt;주말 표시&lt;/label&gt;&lt;/div&gt;
+      &lt;div class=&quot;legend&quot;&gt;&lt;span class=&quot;actual-key&quot;&gt;&lt;i class=&quot;swatch actual-swatch&quot;&gt;&lt;/i&gt;실제 매출&lt;/span&gt;&lt;span class=&quot;plan-key&quot;&gt;&lt;i class=&quot;swatch plan-swatch&quot;&gt;&lt;/i&gt;필요 매출&lt;/span&gt;&lt;span class=&quot;currency-unit&quot;&gt;단위 원&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;week-labels&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;sunday weekend-head&quot;&gt;일&lt;/span&gt;&lt;span&gt;월&lt;/span&gt;&lt;span&gt;화&lt;/span&gt;&lt;span&gt;수&lt;/span&gt;&lt;span&gt;목&lt;/span&gt;&lt;span&gt;금&lt;/span&gt;&lt;span class=&quot;saturday weekend-head&quot;&gt;토&lt;/span&gt;&lt;/div&gt;
+      &lt;div id=&quot;days&quot; class=&quot;days&quot;&gt;&lt;/div&gt;
+      &lt;div id=&quot;month-holidays&quot; class=&quot;month-holidays&quot; hidden&gt;&lt;/div&gt;
+      &lt;p id=&quot;holiday-coverage&quot; class=&quot;holiday-coverage&quot; hidden&gt;&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer class=&quot;action-bar&quot;&gt;&lt;div class=&quot;action-inner&quot;&gt;&lt;button id=&quot;quick-entry&quot; class=&quot;primary&quot;&gt;&lt;svg class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-plus&quot;&gt;&lt;/use&gt;&lt;/svg&gt;&lt;span&gt;오늘 매출 입력&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/footer&gt;
+&lt;/div&gt;
+&lt;div id=&quot;shade&quot; class=&quot;shade&quot; hidden&gt;
+  &lt;section class=&quot;sheet&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;sheet-title&quot;&gt;
+    &lt;span class=&quot;handle&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;sheet-heading&quot;&gt;&lt;div&gt;&lt;p id=&quot;sheet-kicker&quot; class=&quot;kicker&quot;&gt;&lt;/p&gt;&lt;h2 id=&quot;sheet-title&quot;&gt;&lt;/h2&gt;&lt;/div&gt;&lt;button id=&quot;close-sheet&quot; class=&quot;round-btn&quot; aria-label=&quot;닫기&quot;&gt;&lt;svg class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-close&quot;&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;
+    &lt;label id=&quot;choose-date-wrap&quot; class=&quot;choose-date&quot; hidden&gt;&lt;span&gt;저장할 날짜&lt;/span&gt;&lt;select id=&quot;choose-date&quot;&gt;&lt;/select&gt;&lt;/label&gt;
+    &lt;label id=&quot;day-off-wrap&quot; class=&quot;day-off-control&quot; hidden&gt;&lt;span&gt;쉬는 날&lt;/span&gt;&lt;input type=&quot;checkbox&quot; id=&quot;day-off&quot;&gt;&lt;/label&gt;
+    &lt;p id=&quot;off-note&quot; class=&quot;off-note&quot; hidden&gt;&lt;/p&gt;
+    &lt;div id=&quot;readout&quot; class=&quot;readout&quot;&gt;
+      &lt;div id=&quot;expr-line&quot; class=&quot;expr-line&quot;&gt;&lt;/div&gt;
+      &lt;div id=&quot;number-line&quot; class=&quot;number-line&quot;&gt;&lt;/div&gt;
+      &lt;div id=&quot;won-reading&quot; class=&quot;won-reading&quot; aria-live=&quot;polite&quot; aria-atomic=&quot;true&quot;&gt;&lt;/div&gt;
+      &lt;div id=&quot;calc-note&quot; class=&quot;calc-note&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;presets&quot; class=&quot;presets&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;keypad&quot; class=&quot;keypad&quot; aria-label=&quot;계산기 키패드&quot;&gt;
+      &lt;button data-key=&quot;C&quot; class=&quot;utility&quot; aria-label=&quot;전체 지우기&quot;&gt;C&lt;/button&gt;&lt;button data-key=&quot;back&quot; class=&quot;utility&quot; aria-label=&quot;한 자리 지우기&quot;&gt;&lt;svg class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-back&quot;&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button data-key=&quot;÷&quot; class=&quot;operator&quot; aria-label=&quot;나누기&quot;&gt;÷&lt;/button&gt;&lt;button data-key=&quot;×&quot; class=&quot;operator&quot; aria-label=&quot;곱하기&quot;&gt;×&lt;/button&gt;
+      &lt;button data-key=&quot;7&quot;&gt;7&lt;/button&gt;&lt;button data-key=&quot;8&quot;&gt;8&lt;/button&gt;&lt;button data-key=&quot;9&quot;&gt;9&lt;/button&gt;&lt;button data-key=&quot;-&quot; class=&quot;operator&quot; aria-label=&quot;빼기&quot;&gt;−&lt;/button&gt;
+      &lt;button data-key=&quot;4&quot;&gt;4&lt;/button&gt;&lt;button data-key=&quot;5&quot;&gt;5&lt;/button&gt;&lt;button data-key=&quot;6&quot;&gt;6&lt;/button&gt;&lt;button data-key=&quot;+&quot; class=&quot;operator&quot; aria-label=&quot;더하기&quot;&gt;+&lt;/button&gt;
+      &lt;button data-key=&quot;1&quot;&gt;1&lt;/button&gt;&lt;button data-key=&quot;2&quot;&gt;2&lt;/button&gt;&lt;button data-key=&quot;3&quot;&gt;3&lt;/button&gt;&lt;button data-key=&quot;=&quot; class=&quot;equals&quot; aria-label=&quot;계산 결과&quot;&gt;=&lt;/button&gt;
+      &lt;button data-key=&quot;0&quot;&gt;0&lt;/button&gt;&lt;button data-key=&quot;00&quot; aria-label=&quot;영 두 개&quot;&gt;00&lt;/button&gt;&lt;button data-key=&quot;.&quot; aria-label=&quot;소수점&quot;&gt;.&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;sheet-controls&quot; class=&quot;sheet-controls&quot;&gt;&lt;button id=&quot;delete-entry&quot; class=&quot;delete-button&quot; aria-label=&quot;이 날짜의 매출 기록 삭제&quot; hidden&gt;&lt;svg class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-trash&quot;&gt;&lt;/use&gt;&lt;/svg&gt;삭제&lt;/button&gt;&lt;button id=&quot;save&quot; class=&quot;primary&quot;&gt;&lt;/button&gt;&lt;/div&gt;
+    &lt;div id=&quot;delete-confirm&quot; class=&quot;confirm-row&quot; hidden&gt;&lt;strong&gt;이 날짜의 매출을 지울까요?&lt;/strong&gt;&lt;div&gt;&lt;button id=&quot;cancel-delete&quot;&gt;취소&lt;/button&gt;&lt;button id=&quot;confirm-delete&quot;&gt;기록 삭제&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;
+&lt;div id=&quot;branch-shade&quot; class=&quot;shade&quot; hidden&gt;
+  &lt;form id=&quot;branch-form&quot; class=&quot;sheet branch-sheet&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;branch-title&quot;&gt;
+    &lt;span class=&quot;handle&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;div class=&quot;sheet-heading&quot;&gt;&lt;h2 id=&quot;branch-title&quot;&gt;지점 추가&lt;/h2&gt;&lt;button id=&quot;close-branch&quot; type=&quot;button&quot; class=&quot;round-btn&quot; aria-label=&quot;닫기&quot;&gt;&lt;svg class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-close&quot;&gt;&lt;/use&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;
+    &lt;label class=&quot;name-label&quot; for=&quot;branch-name&quot;&gt;지점 이름&lt;/label&gt;
+    &lt;input id=&quot;branch-name&quot; type=&quot;text&quot; maxlength=&quot;40&quot; placeholder=&quot;예: 경산점&quot; autocomplete=&quot;off&quot; enterkeyhint=&quot;done&quot; aria-describedby=&quot;branch-note&quot;&gt;
+    &lt;p id=&quot;branch-note&quot; class=&quot;branch-note&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+    &lt;button id=&quot;save-branch&quot; type=&quot;submit&quot; class=&quot;primary&quot;&gt;추가하고 선택&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/div&gt;
+&lt;div id=&quot;toast&quot; class=&quot;toast&quot; role=&quot;status&quot; aria-live=&quot;polite&quot; hidden&gt;&lt;/div&gt;
+&lt;script&gt;
+/* Korean national holidays, published 2018–2027.
+   Calendar facts: Korea AeroSpace Administration / Korea Astronomy and Space Science Institute.
+   Published data adapted from https://github.com/hyunbinseo/holidays-kr (public/basic.json).
+   MIT License
+   
+   Copyright (c) 2023 Hyunbin Seo
+   
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the &quot;Software&quot;), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+   
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+   
+   THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+*/
+(() =&gt; {
+  &quot;use strict&quot;;
+  const dates = {
+    &quot;2018-01-01&quot;: &quot;신정&quot;,
+    &quot;2018-02-15&quot;: &quot;설날 전날&quot;,
+    &quot;2018-02-16&quot;: &quot;설날&quot;,
+    &quot;2018-02-17&quot;: &quot;설날 다음 날&quot;,
+    &quot;2018-03-01&quot;: &quot;삼일절&quot;,
+    &quot;2018-05-05&quot;: &quot;어린이날&quot;,
+    &quot;2018-05-07&quot;: &quot;대체공휴일(어린이날)&quot;,
+    &quot;2018-05-22&quot;: &quot;부처님오신날&quot;,
+    &quot;2018-06-06&quot;: &quot;현충일&quot;,
+    &quot;2018-06-13&quot;: &quot;전국동시지방선거&quot;,
+    &quot;2018-08-15&quot;: &quot;광복절&quot;,
+    &quot;2018-09-23&quot;: &quot;추석 전날&quot;,
+    &quot;2018-09-24&quot;: &quot;추석&quot;,
+    &quot;2018-09-25&quot;: &quot;추석 다음 날&quot;,
+    &quot;2018-09-26&quot;: &quot;대체공휴일(추석)&quot;,
+    &quot;2018-10-03&quot;: &quot;개천절&quot;,
+    &quot;2018-10-09&quot;: &quot;한글날&quot;,
+    &quot;2018-12-25&quot;: &quot;성탄절&quot;,
+    &quot;2019-01-01&quot;: &quot;신정&quot;,
+    &quot;2019-02-04&quot;: &quot;설날 전날&quot;,
+    &quot;2019-02-05&quot;: &quot;설날&quot;,
+    &quot;2019-02-06&quot;: &quot;설날 다음 날&quot;,
+    &quot;2019-03-01&quot;: &quot;삼일절&quot;,
+    &quot;2019-05-05&quot;: &quot;어린이날&quot;,
+    &quot;2019-05-06&quot;: &quot;대체공휴일(어린이날)&quot;,
+    &quot;2019-05-12&quot;: &quot;부처님오신날&quot;,
+    &quot;2019-06-06&quot;: &quot;현충일&quot;,
+    &quot;2019-08-15&quot;: &quot;광복절&quot;,
+    &quot;2019-09-12&quot;: &quot;추석 전날&quot;,
+    &quot;2019-09-13&quot;: &quot;추석&quot;,
+    &quot;2019-09-14&quot;: &quot;추석 다음 날&quot;,
+    &quot;2019-10-03&quot;: &quot;개천절&quot;,
+    &quot;2019-10-09&quot;: &quot;한글날&quot;,
+    &quot;2019-12-25&quot;: &quot;성탄절&quot;,
+    &quot;2020-01-01&quot;: &quot;신정&quot;,
+    &quot;2020-01-24&quot;: &quot;설날 전날&quot;,
+    &quot;2020-01-25&quot;: &quot;설날&quot;,
+    &quot;2020-01-26&quot;: &quot;설날 다음 날&quot;,
+    &quot;2020-01-27&quot;: &quot;대체공휴일(설날)&quot;,
+    &quot;2020-03-01&quot;: &quot;삼일절&quot;,
+    &quot;2020-04-15&quot;: &quot;제21대 국회의원선거&quot;,
+    &quot;2020-04-30&quot;: &quot;부처님오신날&quot;,
+    &quot;2020-05-05&quot;: &quot;어린이날&quot;,
+    &quot;2020-06-06&quot;: &quot;현충일&quot;,
+    &quot;2020-08-15&quot;: &quot;광복절&quot;,
+    &quot;2020-08-17&quot;: &quot;임시공휴일&quot;,
+    &quot;2020-09-30&quot;: &quot;추석 전날&quot;,
+    &quot;2020-10-01&quot;: &quot;추석&quot;,
+    &quot;2020-10-02&quot;: &quot;추석 다음 날&quot;,
+    &quot;2020-10-03&quot;: &quot;개천절&quot;,
+    &quot;2020-10-09&quot;: &quot;한글날&quot;,
+    &quot;2020-12-25&quot;: &quot;성탄절&quot;,
+    &quot;2021-01-01&quot;: &quot;신정&quot;,
+    &quot;2021-02-11&quot;: &quot;설날 전날&quot;,
+    &quot;2021-02-12&quot;: &quot;설날&quot;,
+    &quot;2021-02-13&quot;: &quot;설날 다음 날&quot;,
+    &quot;2021-03-01&quot;: &quot;삼일절&quot;,
+    &quot;2021-05-05&quot;: &quot;어린이날&quot;,
+    &quot;2021-05-19&quot;: &quot;부처님오신날&quot;,
+    &quot;2021-06-06&quot;: &quot;현충일&quot;,
+    &quot;2021-08-15&quot;: &quot;광복절&quot;,
+    &quot;2021-08-16&quot;: &quot;대체공휴일(광복절)&quot;,
+    &quot;2021-09-20&quot;: &quot;추석 전날&quot;,
+    &quot;2021-09-21&quot;: &quot;추석&quot;,
+    &quot;2021-09-22&quot;: &quot;추석 다음 날&quot;,
+    &quot;2021-10-03&quot;: &quot;개천절&quot;,
+    &quot;2021-10-04&quot;: &quot;대체공휴일(개천절)&quot;,
+    &quot;2021-10-09&quot;: &quot;한글날&quot;,
+    &quot;2021-10-11&quot;: &quot;대체공휴일(한글날)&quot;,
+    &quot;2021-12-25&quot;: &quot;성탄절&quot;,
+    &quot;2022-01-01&quot;: &quot;신정&quot;,
+    &quot;2022-01-31&quot;: &quot;설날 전날&quot;,
+    &quot;2022-02-01&quot;: &quot;설날&quot;,
+    &quot;2022-02-02&quot;: &quot;설날 다음 날&quot;,
+    &quot;2022-03-01&quot;: &quot;삼일절&quot;,
+    &quot;2022-03-09&quot;: &quot;대통령선거&quot;,
+    &quot;2022-05-05&quot;: &quot;어린이날&quot;,
+    &quot;2022-05-08&quot;: &quot;부처님오신날&quot;,
+    &quot;2022-06-01&quot;: &quot;전국동시지방선거&quot;,
+    &quot;2022-06-06&quot;: &quot;현충일&quot;,
+    &quot;2022-08-15&quot;: &quot;광복절&quot;,
+    &quot;2022-09-09&quot;: &quot;추석 전날&quot;,
+    &quot;2022-09-10&quot;: &quot;추석&quot;,
+    &quot;2022-09-11&quot;: &quot;추석 다음 날&quot;,
+    &quot;2022-09-12&quot;: &quot;대체공휴일(추석)&quot;,
+    &quot;2022-10-03&quot;: &quot;개천절&quot;,
+    &quot;2022-10-09&quot;: &quot;한글날&quot;,
+    &quot;2022-10-10&quot;: &quot;대체공휴일(한글날)&quot;,
+    &quot;2022-12-25&quot;: &quot;성탄절&quot;,
+    &quot;2023-01-01&quot;: &quot;신정&quot;,
+    &quot;2023-01-21&quot;: &quot;설날 전날&quot;,
+    &quot;2023-01-22&quot;: &quot;설날&quot;,
+    &quot;2023-01-23&quot;: &quot;설날 다음 날&quot;,
+    &quot;2023-01-24&quot;: &quot;대체공휴일(설날)&quot;,
+    &quot;2023-03-01&quot;: &quot;삼일절&quot;,
+    &quot;2023-05-05&quot;: &quot;어린이날&quot;,
+    &quot;2023-05-27&quot;: &quot;부처님오신날&quot;,
+    &quot;2023-05-29&quot;: &quot;대체공휴일(부처님오신날)&quot;,
+    &quot;2023-06-06&quot;: &quot;현충일&quot;,
+    &quot;2023-08-15&quot;: &quot;광복절&quot;,
+    &quot;2023-09-28&quot;: &quot;추석 전날&quot;,
+    &quot;2023-09-29&quot;: &quot;추석&quot;,
+    &quot;2023-09-30&quot;: &quot;추석 다음 날&quot;,
+    &quot;2023-10-02&quot;: &quot;임시공휴일&quot;,
+    &quot;2023-10-03&quot;: &quot;개천절&quot;,
+    &quot;2023-10-09&quot;: &quot;한글날&quot;,
+    &quot;2023-12-25&quot;: &quot;성탄절&quot;,
+    &quot;2024-01-01&quot;: &quot;신정&quot;,
+    &quot;2024-02-09&quot;: &quot;설날 전날&quot;,
+    &quot;2024-02-10&quot;: &quot;설날&quot;,
+    &quot;2024-02-11&quot;: &quot;설날 다음 날&quot;,
+    &quot;2024-02-12&quot;: &quot;대체공휴일(설날)&quot;,
+    &quot;2024-03-01&quot;: &quot;삼일절&quot;,
+    &quot;2024-04-10&quot;: &quot;제22대국회의원선거&quot;,
+    &quot;2024-05-05&quot;: &quot;어린이날&quot;,
+    &quot;2024-05-06&quot;: &quot;대체공휴일(어린이날)&quot;,
+    &quot;2024-05-15&quot;: &quot;부처님오신날&quot;,
+    &quot;2024-06-06&quot;: &quot;현충일&quot;,
+    &quot;2024-08-15&quot;: &quot;광복절&quot;,
+    &quot;2024-09-16&quot;: &quot;추석 전날&quot;,
+    &quot;2024-09-17&quot;: &quot;추석&quot;,
+    &quot;2024-09-18&quot;: &quot;추석 다음 날&quot;,
+    &quot;2024-10-01&quot;: &quot;임시공휴일&quot;,
+    &quot;2024-10-03&quot;: &quot;개천절&quot;,
+    &quot;2024-10-09&quot;: &quot;한글날&quot;,
+    &quot;2024-12-25&quot;: &quot;성탄절&quot;,
+    &quot;2025-01-01&quot;: &quot;신정&quot;,
+    &quot;2025-01-27&quot;: &quot;임시공휴일&quot;,
+    &quot;2025-01-28&quot;: &quot;설날 전날&quot;,
+    &quot;2025-01-29&quot;: &quot;설날&quot;,
+    &quot;2025-01-30&quot;: &quot;설날 다음 날&quot;,
+    &quot;2025-03-01&quot;: &quot;삼일절&quot;,
+    &quot;2025-03-03&quot;: &quot;대체공휴일(삼일절)&quot;,
+    &quot;2025-05-05&quot;: &quot;어린이날 · 부처님오신날&quot;,
+    &quot;2025-05-06&quot;: &quot;대체공휴일(부처님오신날)&quot;,
+    &quot;2025-06-03&quot;: &quot;임시공휴일(대통령선거)&quot;,
+    &quot;2025-06-06&quot;: &quot;현충일&quot;,
+    &quot;2025-08-15&quot;: &quot;광복절&quot;,
+    &quot;2025-10-03&quot;: &quot;개천절&quot;,
+    &quot;2025-10-05&quot;: &quot;추석 전날&quot;,
+    &quot;2025-10-06&quot;: &quot;추석&quot;,
+    &quot;2025-10-07&quot;: &quot;추석 다음 날&quot;,
+    &quot;2025-10-08&quot;: &quot;대체공휴일(추석)&quot;,
+    &quot;2025-10-09&quot;: &quot;한글날&quot;,
+    &quot;2025-12-25&quot;: &quot;성탄절&quot;,
+    &quot;2026-01-01&quot;: &quot;신정&quot;,
+    &quot;2026-02-16&quot;: &quot;설날 전날&quot;,
+    &quot;2026-02-17&quot;: &quot;설날&quot;,
+    &quot;2026-02-18&quot;: &quot;설날 다음 날&quot;,
+    &quot;2026-03-01&quot;: &quot;삼일절&quot;,
+    &quot;2026-03-02&quot;: &quot;대체공휴일(삼일절)&quot;,
+    &quot;2026-05-01&quot;: &quot;노동절&quot;,
+    &quot;2026-05-05&quot;: &quot;어린이날&quot;,
+    &quot;2026-05-24&quot;: &quot;부처님오신날&quot;,
+    &quot;2026-05-25&quot;: &quot;대체공휴일(부처님오신날)&quot;,
+    &quot;2026-06-03&quot;: &quot;전국동시지방선거&quot;,
+    &quot;2026-06-06&quot;: &quot;현충일&quot;,
+    &quot;2026-07-17&quot;: &quot;제헌절&quot;,
+    &quot;2026-08-15&quot;: &quot;광복절&quot;,
+    &quot;2026-08-17&quot;: &quot;대체공휴일(광복절)&quot;,
+    &quot;2026-09-24&quot;: &quot;추석 전날&quot;,
+    &quot;2026-09-25&quot;: &quot;추석&quot;,
+    &quot;2026-09-26&quot;: &quot;추석 다음 날&quot;,
+    &quot;2026-10-03&quot;: &quot;개천절&quot;,
+    &quot;2026-10-05&quot;: &quot;대체공휴일(개천절)&quot;,
+    &quot;2026-10-09&quot;: &quot;한글날&quot;,
+    &quot;2026-12-25&quot;: &quot;성탄절&quot;,
+    &quot;2027-01-01&quot;: &quot;신정&quot;,
+    &quot;2027-02-06&quot;: &quot;설날 전날&quot;,
+    &quot;2027-02-07&quot;: &quot;설날&quot;,
+    &quot;2027-02-08&quot;: &quot;설날 다음 날&quot;,
+    &quot;2027-02-09&quot;: &quot;대체공휴일(설날)&quot;,
+    &quot;2027-03-01&quot;: &quot;삼일절&quot;,
+    &quot;2027-05-01&quot;: &quot;노동절&quot;,
+    &quot;2027-05-03&quot;: &quot;대체공휴일(노동절)&quot;,
+    &quot;2027-05-05&quot;: &quot;어린이날&quot;,
+    &quot;2027-05-13&quot;: &quot;부처님오신날&quot;,
+    &quot;2027-06-06&quot;: &quot;현충일&quot;,
+    &quot;2027-07-17&quot;: &quot;제헌절&quot;,
+    &quot;2027-07-19&quot;: &quot;대체공휴일(제헌절)&quot;,
+    &quot;2027-08-15&quot;: &quot;광복절&quot;,
+    &quot;2027-08-16&quot;: &quot;대체공휴일(광복절)&quot;,
+    &quot;2027-09-14&quot;: &quot;추석 전날&quot;,
+    &quot;2027-09-15&quot;: &quot;추석&quot;,
+    &quot;2027-09-16&quot;: &quot;추석 다음 날&quot;,
+    &quot;2027-10-03&quot;: &quot;개천절&quot;,
+    &quot;2027-10-04&quot;: &quot;대체공휴일(개천절)&quot;,
+    &quot;2027-10-09&quot;: &quot;한글날&quot;,
+    &quot;2027-10-11&quot;: &quot;대체공휴일(한글날)&quot;,
+    &quot;2027-12-25&quot;: &quot;성탄절&quot;,
+    &quot;2027-12-27&quot;: &quot;대체공휴일(성탄절)&quot;
+  };
+  // Solar dates of Korean lunar 1/1, 4/8 and 8/15, generated with KoreanLunisolarCalendar.
+  const lunar = {
+    2028: [&quot;01-27&quot;,&quot;05-02&quot;,&quot;10-03&quot;],
+    2029: [&quot;02-13&quot;,&quot;05-20&quot;,&quot;09-22&quot;],
+    2030: [&quot;02-03&quot;,&quot;05-09&quot;,&quot;09-12&quot;],
+    2031: [&quot;01-23&quot;,&quot;05-28&quot;,&quot;10-01&quot;],
+    2032: [&quot;02-11&quot;,&quot;05-16&quot;,&quot;09-19&quot;],
+    2033: [&quot;01-31&quot;,&quot;05-06&quot;,&quot;09-08&quot;],
+    2034: [&quot;02-19&quot;,&quot;05-25&quot;,&quot;09-27&quot;],
+    2035: [&quot;02-08&quot;,&quot;05-15&quot;,&quot;09-16&quot;],
+    2036: [&quot;01-28&quot;,&quot;05-03&quot;,&quot;10-04&quot;],
+    2037: [&quot;02-15&quot;,&quot;05-22&quot;,&quot;09-24&quot;],
+    2038: [&quot;02-04&quot;,&quot;05-11&quot;,&quot;09-13&quot;],
+    2039: [&quot;01-24&quot;,&quot;04-30&quot;,&quot;10-02&quot;],
+    2040: [&quot;02-12&quot;,&quot;05-18&quot;,&quot;09-21&quot;],
+    2041: [&quot;02-01&quot;,&quot;05-07&quot;,&quot;09-10&quot;],
+    2042: [&quot;01-22&quot;,&quot;05-26&quot;,&quot;09-28&quot;],
+    2043: [&quot;02-10&quot;,&quot;05-16&quot;,&quot;09-17&quot;],
+    2044: [&quot;01-30&quot;,&quot;05-05&quot;,&quot;10-05&quot;],
+    2045: [&quot;02-17&quot;,&quot;05-24&quot;,&quot;09-25&quot;],
+    2046: [&quot;02-06&quot;,&quot;05-13&quot;,&quot;09-15&quot;],
+    2047: [&quot;01-26&quot;,&quot;05-02&quot;,&quot;10-04&quot;],
+    2048: [&quot;02-14&quot;,&quot;05-20&quot;,&quot;09-22&quot;],
+    2049: [&quot;02-02&quot;,&quot;05-09&quot;,&quot;09-11&quot;],
+    2050: [&quot;01-23&quot;,&quot;05-28&quot;,&quot;09-30&quot;]
+  };
+  const utcDay = key =&gt; new Date(key + &quot;T12:00:00Z&quot;).getUTCDay();
+  const move = (key, days) =&gt; {
+    const date = new Date(key + &quot;T12:00:00Z&quot;);
+    date.setUTCDate(date.getUTCDate() + days);
+    return date.toISOString().slice(0,10);
+  };
+  // Future years are projections of the nationwide rules in force in December 2026.
+  // Do not guess future temporary holidays or election dates.
+  function project(year, festivals) {
+    const records = new Map();
+    function add(day, name, substitute) {
+      if (!records.has(day)) records.set(day, []);
+      records.get(day).push({name, substitute});
+    }
+    const dated = day =&gt; year + &quot;-&quot; + day;
+    for (const [day, name, substitute] of [
+      [&quot;01-01&quot;,&quot;신정&quot;,&quot;never&quot;], [&quot;03-01&quot;,&quot;삼일절&quot;,&quot;weekend&quot;], [&quot;05-01&quot;,&quot;노동절&quot;,&quot;weekend&quot;],
+      [&quot;05-05&quot;,&quot;어린이날&quot;,&quot;weekend&quot;], [&quot;06-06&quot;,&quot;현충일&quot;,&quot;never&quot;], [&quot;07-17&quot;,&quot;제헌절&quot;,&quot;weekend&quot;],
+      [&quot;08-15&quot;,&quot;광복절&quot;,&quot;weekend&quot;], [&quot;10-03&quot;,&quot;개천절&quot;,&quot;weekend&quot;], [&quot;10-09&quot;,&quot;한글날&quot;,&quot;weekend&quot;],
+      [&quot;12-25&quot;,&quot;성탄절&quot;,&quot;weekend&quot;]
+    ]) add(dated(day),name,substitute);
+    add(dated(festivals[1]),&quot;부처님오신날&quot;,&quot;weekend&quot;);
+    for (const [day, name] of [[festivals[0],&quot;설날&quot;],[festivals[2],&quot;추석&quot;]]) {
+      add(move(dated(day),-1),name + &quot; 전날&quot;,&quot;sunday&quot;);
+      add(dated(day),name,&quot;sunday&quot;);
+      add(move(dated(day),1),name + &quot; 다음 날&quot;,&quot;sunday&quot;);
+    }
+    const observed = [];
+    for (const day of [...records.keys()].sort()) {
+      const items = records.get(day), dow = utcDay(day);
+      dates[day] = items.map(item =&gt; item.name).join(&quot; · &quot;);
+      const eligible = items.filter(item =&gt; item.substitute !== &quot;never&quot;);
+      if (dow === 0 || dow === 6) {
+        for (const item of eligible) {
+          if (dow === 0 || item.substitute === &quot;weekend&quot;) observed.push([day,item.name]);
+        }
+      } else if (items.length &gt; 1 &amp;&amp; eligible.length) {
+        observed.push([day,eligible.map(item =&gt; item.name).join(&quot; · &quot;)]);
+      }
+    }
+    for (const [day, reason] of observed) {
+      let next = move(day,1);
+      while (utcDay(next) === 0 || utcDay(next) === 6 || dates[next]) next = move(next,1);
+      dates[next] = &quot;대체공휴일(&quot; + reason.replace(/ 전날| 다음 날/g,&quot;&quot;) + &quot;)&quot;;
+    }
+  }
+  for (const [year, festivals] of Object.entries(lunar)) project(year, festivals);
+  globalThis.KoreaHolidays = Object.freeze({
+    name: key =&gt; dates[key] || &quot;&quot;,
+    coverage(year) {
+      return year &gt;= 2018 &amp;&amp; year &lt;= 2027 ? &quot;published&quot; : year &gt;= 2028 &amp;&amp; year &lt;= 2050 ? &quot;projected&quot; : &quot;unavailable&quot;;
+    }
+  });
+})();
+
+&lt;/script&gt;
+&lt;script&gt;
+/* Calendar and calculator rules shared by every entry point. */
+(() =&gt; {
+  &quot;use strict&quot;;
+  const MAX_AMOUNT = 999999999999;
+  const labels = [&quot;일&quot;, &quot;월&quot;, &quot;화&quot;, &quot;수&quot;, &quot;목&quot;, &quot;금&quot;, &quot;토&quot;];
+  const pad = n =&gt; String(n).padStart(2, &quot;0&quot;);
+  const monthOf = (year, month) =&gt; year + &quot;-&quot; + pad(month);
+  const koreaClock = new Intl.DateTimeFormat(&quot;en&quot;, {timeZone:&quot;Asia/Seoul&quot;, year:&quot;numeric&quot;, month:&quot;2-digit&quot;, day:&quot;2-digit&quot;});
+  const localDate = date =&gt; {
+    const fields = Object.fromEntries(koreaClock.formatToParts(date).map(p =&gt; [p.type,p.value]));
+    return fields.year + &quot;-&quot; + fields.month + &quot;-&quot; + fields.day;
+  };
+  const toDate = key =&gt; {
+    const [year, month, day] = key.split(&quot;-&quot;).map(Number);
+    return new Date(Date.UTC(year, month - 1, day, 12));
+  };
+  const weekday = key =&gt; toDate(key).getUTCDay();
+  const isWeekday = key =&gt; weekday(key) &gt;= 1 &amp;&amp; weekday(key) &lt;= 5;
+  const monthTitle = month =&gt; {
+    const [year, number] = month.split(&quot;-&quot;).map(Number);
+    return year + &quot;년 &quot; + number + &quot;월&quot;;
+  };
+  const dateTitle = key =&gt; {
+    const date = toDate(key);
+    return (date.getUTCMonth() + 1) + &quot;월 &quot; + date.getUTCDate() + &quot;일 &quot; + labels[date.getUTCDay()] + &quot;요일&quot;;
+  };
+  function shiftMonth(month, shift) {
+    const [year, number] = month.split(&quot;-&quot;).map(Number);
+    const date = new Date(Date.UTC(year, number - 1 + shift, 1, 12));
+    return monthOf(date.getUTCFullYear(), date.getUTCMonth() + 1);
+  }
+  function monthDates(month) {
+    const [year, number] = month.split(&quot;-&quot;).map(Number);
+    const count = new Date(Date.UTC(year, number, 0, 12)).getUTCDate();
+    return Array.from({length: count}, (_, i) =&gt; month + &quot;-&quot; + pad(i + 1));
+  }
+  const weekdays = month =&gt; monthDates(month).filter(isWeekday);
+  const holiday = key =&gt; KoreaHolidays.name(key);
+  const isBusinessDay = (key, daysOff = []) =&gt; isWeekday(key) &amp;&amp; !daysOff.includes(key);
+  const validAmount = value =&gt; Number.isSafeInteger(value) &amp;&amp; value &gt;= 0 &amp;&amp; value &lt;= MAX_AMOUNT;
+  const has = (data, day) =&gt; Object.prototype.hasOwnProperty.call(data.entries, day);
+  const emptyMonth = () =&gt; ({version: 2, goal: null, entries: {}, daysOff: []});
+  function decode(raw, month) {
+    if (raw === null || raw === &quot;&quot;) return emptyMonth();
+    const data = JSON.parse(raw);
+    if (!data || ![1,2].includes(data.version) || typeof data.entries !== &quot;object&quot; ||
+        !data.entries || Array.isArray(data.entries) ||
+        !(data.goal === null || (validAmount(data.goal) &amp;&amp; data.goal &gt; 0))) {
+      throw Error(&quot;이 달의 기록을 읽을 수 없습니다.&quot;);
+    }
+    const allowed = new Set(weekdays(month));
+    if (Object.keys(data.entries).some(day =&gt; !allowed.has(day) || !validAmount(data.entries[day]))) {
+      throw Error(&quot;이 달의 기록을 읽을 수 없습니다.&quot;);
+    }
+    const daysOff = data.version === 1 ? [] : data.daysOff;
+    if (!Array.isArray(daysOff) || daysOff.some(day =&gt; !allowed.has(day)) || new Set(daysOff).size !== daysOff.length) {
+      throw Error(&quot;쉬는 날 기록을 읽을 수 없습니다.&quot;);
+    }
+    return {version: 2, goal: data.goal, entries: data.entries, daysOff: [...daysOff].sort()};
+  }
+  // The original month keys continue to belong to the first branch, including after a rename.
+  const monthKey = (branchId, month) =&gt; branchId === &quot;default&quot; ? month : branchId + &quot;/&quot; + month;
+  const cleanName = value =&gt; value.normalize(&quot;NFC&quot;).trim().replace(/\s+/gu, &quot; &quot;);
+  const validName = value =&gt; typeof value === &quot;string&quot; &amp;&amp; value.length &gt; 0 &amp;&amp; value.length &lt;= 40 &amp;&amp;
+    cleanName(value) === value &amp;&amp; !/[\u0000-\u001f\u007f]/u.test(value);
+  function decodeBranches(raw) {
+    if (!raw) return {version: 1, active: &quot;default&quot;, branches: [{id: &quot;default&quot;, name: &quot;기본 지점&quot;}]};
+    const catalog = JSON.parse(raw);
+    const ids = new Set(), names = new Set();
+    if (!catalog || catalog.version !== 1 || !Array.isArray(catalog.branches)) throw Error(&quot;지점 목록을 읽을 수 없습니다.&quot;);
+    for (const branch of catalog.branches) {
+      if (!branch || !/^(?:default|b[0-9a-f]{24})$/.test(branch.id) || !validName(branch.name) ||
+          ids.has(branch.id) || names.has(branch.name.toLowerCase())) throw Error(&quot;지점 목록을 읽을 수 없습니다.&quot;);
+      ids.add(branch.id);
+      names.add(branch.name.toLowerCase());
+    }
+    if (!ids.has(&quot;default&quot;) || !ids.has(catalog.active)) throw Error(&quot;저장된 지점을 찾을 수 없습니다.&quot;);
+    return catalog;
+  }
+  function summary(month, data, today) {
+    const calendarDays = monthDates(month);
+    const days = calendarDays.filter(day =&gt; isBusinessDay(day, data.daysOff));
+    // Changing a schedule never changes the money already recorded for a date.
+    const actual = Object.values(data.entries).reduce((sum, amount) =&gt; sum + amount, 0);
+    const remaining = data.goal === null ? null : Math.max(0, data.goal - actual);
+    const open = days.filter(day =&gt; day &gt;= today &amp;&amp; !has(data, day));
+    const plan = {};
+    if (remaining !== null &amp;&amp; open.length) {
+      const whole = Math.floor(remaining / open.length);
+      const extra = remaining % open.length;
+      open.forEach((day, i) =&gt; { plan[day] = whole + (i &lt; extra ? 1 : 0); });
+    }
+    const average = open.length &amp;&amp; remaining !== null ? Math.round(remaining / open.length) : null;
+    return {calendarDays, days, actual, remaining, open, plan, average};
+  }
+  function defaultDay(days, today) {
+    if (!days.length) return null;
+    if (days.includes(today)) return today;
+    if (today &lt; days[0]) return days[0];
+    const earlier = days.filter(day =&gt; day &lt;= today);
+    return earlier[earlier.length - 1] || days[0];
+  }
+
+  // A fraction retains the exact result until the user saves a whole-won amount.
+  function fraction(n, d = 1n) {
+    if (d === 0n) throw Error(&quot;0으로 나눌 수 없어요.&quot;);
+    if (d &lt; 0n) { n = -n; d = -d; }
+    let a = n &lt; 0n ? -n : n;
+    let b = d;
+    while (b) { const next = a % b; a = b; b = next; }
+    return {n: n / a, d: d / a};
+  }
+  function numberFraction(token) {
+    const parts = token.split(&quot;.&quot;);
+    const digits = parts[1] || &quot;&quot;;
+    return fraction(BigInt(parts[0] + digits), 10n ** BigInt(digits.length));
+  }
+  const add = (a, b) =&gt; fraction(a.n * b.d + b.n * a.d, a.d * b.d);
+  function evaluate(expression, seed = null) {
+    const pattern = /^(?:@|-?\d+(?:\.\d*)?)(?:[+\-×÷]\d+(?:\.\d*)?)*$/;
+    if (!expression || expression.length &gt; 150 || !pattern.test(expression) || (expression.startsWith(&quot;@&quot;) &amp;&amp; !seed)) {
+      throw Error(&quot;계산식을 완성해 주세요.&quot;);
+    }
+    const tokens = expression.match(/@|\d+(?:\.\d*)?|[+\-×÷]/g);
+    let sign = 1n;
+    let i = 0;
+    if (tokens[0] === &quot;-&quot;) { sign = -1n; i++; }
+    const first = tokens[i++];
+    let part = first === &quot;@&quot; ? seed : numberFraction(first);
+    let sum = fraction(0n);
+    for (; i &lt; tokens.length; i += 2) {
+      const op = tokens[i];
+      const next = numberFraction(tokens[i + 1]);
+      if (op === &quot;×&quot;) part = fraction(part.n * next.n, part.d * next.d);
+      else if (op === &quot;÷&quot;) part = fraction(part.n * next.d, part.d * next.n);
+      else { sum = add(sum, fraction(sign * part.n, part.d)); sign = op === &quot;-&quot; ? -1n : 1n; part = next; }
+    }
+    return add(sum, fraction(sign * part.n, part.d));
+  }
+  function rounded(f) {
+    const abs = f.n &lt; 0n ? -f.n : f.n;
+    const value = (abs * 2n + f.d) / (2n * f.d);
+    return f.n &lt; 0n ? -value : value;
+  }
+  function decimal(f, places = 8) {
+    const scale = 10n ** BigInt(places);
+    const scaled = rounded(fraction(f.n * scale, f.d));
+    const sign = scaled &lt; 0n ? &quot;-&quot; : &quot;&quot;;
+    const value = scaled &lt; 0n ? -scaled : scaled;
+    const tail = String(value % scale).padStart(places, &quot;0&quot;).replace(/0+$/, &quot;&quot;);
+    return sign + (value / scale) + (tail ? &quot;.&quot; + tail : &quot;&quot;);
+  }
+  const group = s =&gt; String(s).replace(/\d+(?:\.\d*)?/g, token =&gt; {
+    const [head, tail] = token.split(&quot;.&quot;);
+    return head.replace(/\B(?=(\d{3})+(?!\d))/g, &quot;,&quot;) + (tail === undefined ? &quot;&quot; : &quot;.&quot; + tail);
+  });
+  const wonDigits = new Intl.NumberFormat(&quot;ko-KR&quot;, {maximumFractionDigits: 0});
+  const won = n =&gt; wonDigits.format(n) + &quot;원&quot;;
+  const placeUnits = [&quot;&quot;, &quot;십&quot;, &quot;백&quot;, &quot;천&quot;];
+  const largeUnits = [&quot;만&quot;, &quot;억&quot;, &quot;조&quot;, &quot;경&quot;, &quot;해&quot;];
+  function readPlaces(digits) {
+    return Array.from(digits, (digit, i) =&gt;
+      digit === &quot;0&quot; ? &quot;&quot; : digit + placeUnits[digits.length - i - 1]).join(&quot;&quot;);
+  }
+  function wonInUnits(amount) {
+    if (amount === 0n) return &quot;0원&quot;;
+    const digits = String(amount &lt; 0n ? -amount : amount);
+    const tail = digits.slice(-4).padStart(4, &quot;0&quot;);
+    const parts = [];
+    let end = digits.length - 4;
+    for (const unit of largeUnits) {
+      if (end &lt;= 0) break;
+      const start = unit === &quot;해&quot; ? 0 : Math.max(0, end - 4);
+      const block = digits.slice(start, end);
+      const reading = block.length &gt; 4 ? group(block) : readPlaces(block);
+      if (reading) parts.unshift(reading + unit);
+      end = start;
+    }
+    if (tail[0] !== &quot;0&quot;) {
+      const thousands = tail[0] + &quot;천&quot;;
+      const last = parts.length - 1;
+      if (last &gt;= 0 &amp;&amp; parts[last].endsWith(&quot;만&quot;)) parts[last] += thousands;
+      else parts.push(thousands);
+    }
+    const hundreds = readPlaces(tail.slice(1));
+    if (hundreds) parts.push(hundreds);
+    return (amount &lt; 0n ? &quot;−&quot; : &quot;&quot;) + parts.join(&quot; &quot;) + &quot;원&quot;;
+  }
+  function cellAmount(amount, compact = false) {
+    const n = Math.round(amount);
+    if (n &gt;= 100000000 &amp;&amp; n % 100000000 === 0) return group(n / 100000000) + &quot;억&quot;;
+    if (n &gt;= (compact ? 10000 : 1000000) &amp;&amp; n % 10000 === 0) return group(n / 10000) + &quot;만&quot;;
+    return group(n);
+  }
+  globalThis.Sales = { MAX_AMOUNT, monthTitle, dateTitle, localDate, weekday, shiftMonth,
+    weekdays, isWeekday, isBusinessDay, holiday, has, validAmount, emptyMonth, decode, summary, defaultDay,
+    monthKey, cleanName, validName, decodeBranches, evaluate, rounded, decimal, group, won, wonInUnits, cellAmount };
+})();
+
+&lt;/script&gt;
+&lt;script&gt;
+
+(() =&gt; {
+  const month = &quot;2026-12&quot;, day = &quot;2026-12-15&quot;;
+  Sales.localDate = () =&gt; day;
+  const second = &quot;b000000000000000000000001&quot;;
+  const initial = new Map([
+    [&quot;branches&quot;, JSON.stringify({version:1,active:&quot;default&quot;,branches:[{id:&quot;default&quot;,name:&quot;경산점&quot;},{id:second,name:&quot;대구점&quot;}]})],
+    [month, JSON.stringify({&quot;version&quot;: 1, &quot;goal&quot;: 5000000, &quot;entries&quot;: {&quot;2026-12-01&quot;: 210000, &quot;2026-12-02&quot;: 270000, &quot;2026-12-03&quot;: 190000, &quot;2026-12-04&quot;: 330000, &quot;2026-12-07&quot;: 200000, &quot;2026-12-08&quot;: 255000, &quot;2026-12-09&quot;: 215000, &quot;2026-12-10&quot;: 280000, &quot;2026-12-11&quot;: 240000, &quot;2026-12-14&quot;: 210000}})],
+    [Sales.monthKey(second,month), JSON.stringify({version:2,goal:3000000,entries:{&quot;2026-12-14&quot;:170000},daysOff:[]})]
+  ]);
+  const prefix = &quot;haru-demo-1.2/&quot;, changes = new Map();
+  function read(key) {
+    if (changes.has(key)) return changes.get(key);
+    try {
+      const saved = sessionStorage.getItem(prefix + key);
+      if (saved !== null) return saved;
+    } catch (_) {}
+    return initial.get(key) || &quot;&quot;;
+  }
+  window.DailyStore = {
+    read,
+    write(key, expected, value) {
+      if (read(key) !== expected) return 2;
+      changes.set(key, value);
+      try { sessionStorage.setItem(prefix + key, value); } catch (_) {}
+      publish();
+      return 1;
+    }
+  };
+  function publish() {
+    const catalog = Sales.decodeBranches(read(&quot;branches&quot;));
+    const record = Sales.decode(read(Sales.monthKey(catalog.active,month)), month);
+    const added = {...record, daysOff:record.daysOff.filter(date=&gt;date!==day), entries:{...record.entries, [day]:320000}};
+    parent.postMessage({channel:&quot;haru-totals&quot;, before: Sales.summary(month,record,day).average,
+      after: Sales.summary(month,added,day).average, branch:catalog.branches.find(b=&gt;b.id===catalog.active).name}, &quot;*&quot;);
+  }
+  addEventListener(&quot;message&quot;, event =&gt; {
+    if (event.source !== parent || event.data?.channel !== &quot;haru-preview&quot;) return;
+    const action = event.data.action;
+    if (action === &quot;reset&quot;) {
+      changes.clear();
+      try {
+        for (const key of Object.keys(sessionStorage)) if (key.startsWith(prefix)) sessionStorage.removeItem(key);
+      } catch (_) {}
+      parent.postMessage({channel:&quot;haru-reset&quot;}, &quot;*&quot;);
+      return;
+    }
+    if (![&quot;lunar&quot;, &quot;fill&quot;, &quot;calculator&quot;].includes(action)) return;
+    while (window.closeSalesSheet()) { /* Close any nested delete prompt and its sheet. */ }
+    const byId = id =&gt; document.getElementById(id);
+    if (!byId(&quot;this-month&quot;).hidden) byId(&quot;this-month&quot;).click();
+    if (action === &quot;lunar&quot;) {
+      byId(&quot;show-weekends&quot;).checked = true;
+      byId(&quot;next-month&quot;).click(); byId(&quot;next-month&quot;).click();
+      byId(&quot;calendar&quot;).scrollIntoView({block:&quot;nearest&quot;});
+      return;
+    }
+    const calculator = action === &quot;calculator&quot;;
+    if (calculator) byId(&quot;calculator&quot;).click();
+    else {
+      document.querySelector(&#x27;[data-day=&quot;2026-12-15&quot;]&#x27;).click();
+      if (byId(&quot;day-off&quot;).checked) byId(&quot;day-off&quot;).click();
+    }
+    const keys = calculator ? [...&quot;1234500&quot;, &quot;=&quot;] : [&quot;C&quot;, ...&quot;320000&quot;];
+    for (const key of keys) document.querySelector(&#x27;[data-key=&quot;&#x27;+key+&#x27;&quot;]&#x27;).click();
+    if (!calculator) byId(&quot;save&quot;).focus({preventScroll:true});
+  });
+  addEventListener(&quot;load&quot;, publish);
+})();
+
+&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  &quot;use strict&quot;;
+  const S = window.Sales;
+  const el = id =&gt; document.getElementById(id);
+  const put = (id, text) =&gt; { el(id).textContent = text; };
+  const setHidden = (id, hidden) =&gt; { el(id).hidden = hidden; };
+  const operators = /[+\-×÷]$/;
+  const max = BigInt(S.MAX_AMOUNT);
+  let today = S.localDate(new Date());
+  let month = today.slice(0, 7);
+  let data, raw, stats, editor, readError, lastFocus, toastTimer;
+  let catalog, catalogRaw, catalogError, branchMode;
+
+  function readValue(key) {
+    return window.DailyStore ? DailyStore.read(key) : (localStorage.getItem(&quot;haru:&quot; + key) || &quot;&quot;);
+  }
+  function writeValue(key, expected, value) {
+    if (window.DailyStore) return DailyStore.write(key, expected, value);
+    if (readValue(key) !== expected) return 2;
+    localStorage.setItem(&quot;haru:&quot; + key, value);
+    return 1;
+  }
+  function readBranches() {
+    try {
+      catalogRaw = readValue(&quot;branches&quot;);
+      catalog = S.decodeBranches(catalogRaw);
+      catalogError = false;
+    } catch (_) {
+      catalog = S.decodeBranches(&quot;&quot;);
+      catalogError = true;
+    }
+    drawBranches();
+  }
+  function drawBranches() {
+    const select = el(&quot;branch-select&quot;);
+    select.replaceChildren(...catalog.branches.map(branch =&gt; new Option(branch.name, branch.id)));
+    select.value = catalog.active;
+    for (const id of [&quot;branch-select&quot;,&quot;add-branch&quot;,&quot;rename-branch&quot;]) el(id).disabled = catalogError;
+  }
+  function activeBranch() {
+    return catalog.branches.find(branch =&gt; branch.id === catalog.active);
+  }
+  function updateBranches(next) {
+    if (catalogError) return false;
+    try {
+      const json = JSON.stringify(next);
+      const status = writeValue(&quot;branches&quot;, catalogRaw, json);
+      if (status === 2) {
+        if (branchMode) closeSheet();
+        readBranches(); readMonth(); drawHome();
+        tell(&quot;지점 목록이 바뀌었어요. 지점을 다시 확인해 주세요.&quot;);
+        return false;
+      }
+      if (status !== 1) throw Error(&quot;save&quot;);
+      catalog = next;
+      catalogRaw = json;
+    } catch (_) {
+      if (branchMode) put(&quot;branch-note&quot;, &quot;지점을 저장하지 못했어요. 다시 눌러 주세요.&quot;);
+      else tell(&quot;지점을 변경하지 못했어요. 다시 눌러 주세요.&quot;);
+      el(&quot;branch-select&quot;).value = catalog.active;
+      return false;
+    }
+    drawBranches(); readMonth(); drawHome();
+    return true;
+  }
+  function openBranch(mode) {
+    if (editor || branchMode || catalogError) return;
+    branchMode = mode;
+    const rename = mode === &quot;rename&quot;;
+    put(&quot;branch-title&quot;, rename ? &quot;지점 이름 변경&quot; : &quot;지점 추가&quot;);
+    put(&quot;save-branch&quot;, rename ? &quot;이름 저장&quot; : &quot;추가하고 선택&quot;);
+    el(&quot;branch-name&quot;).value = rename ? activeBranch().name : &quot;&quot;;
+    checkBranchName();
+    showModal(&quot;branch-shade&quot;, &quot;branch-name&quot;);
+    if (rename) el(&quot;branch-name&quot;).select();
+  }
+  function checkBranchName() {
+    const name = S.cleanName(el(&quot;branch-name&quot;).value);
+    const duplicate = catalog.branches.some(b =&gt; (branchMode !== &quot;rename&quot; || b.id !== catalog.active) &amp;&amp;
+      b.name.toLowerCase() === name.toLowerCase());
+    const invalid = !S.validName(name);
+    put(&quot;branch-note&quot;, duplicate ? &quot;이미 사용 중인 지점 이름이에요.&quot; :
+      name &amp;&amp; invalid ? &quot;40자 이내의 지점 이름을 입력해 주세요.&quot; : &quot;&quot;);
+    el(&quot;save-branch&quot;).disabled = invalid || duplicate || (branchMode === &quot;rename&quot; &amp;&amp; name === activeBranch().name);
+    return !el(&quot;save-branch&quot;).disabled;
+  }
+  function saveBranch(event) {
+    event.preventDefault();
+    if (!branchMode || !checkBranchName()) return;
+    const name = S.cleanName(el(&quot;branch-name&quot;).value);
+    const rename = branchMode === &quot;rename&quot;;
+    let active = catalog.active;
+    let branches;
+    if (rename) {
+      branches = catalog.branches.map(b =&gt; b.id === active ? {id: active, name} : b);
+    } else {
+      do {
+        active = &quot;b&quot; + Array.from(crypto.getRandomValues(new Uint8Array(12)), n =&gt; n.toString(16).padStart(2, &quot;0&quot;)).join(&quot;&quot;);
+      } while (catalog.branches.some(b =&gt; b.id === active));
+      branches = [...catalog.branches, {id: active, name}];
+    }
+    if (!updateBranches({version: 1, active, branches})) return;
+    closeSheet();
+    tell(rename ? &quot;지점 이름을 변경했어요&quot; : name + &quot; 지점을 추가했어요&quot;);
+  }
+
+  function readMonth() {
+    try {
+      if (catalogError) throw Error(&quot;branches&quot;);
+      raw = readValue(S.monthKey(catalog.active, month));
+      data = S.decode(raw, month);
+      readError = false;
+    } catch (_) {
+      readError = true;
+      data = S.emptyMonth();
+      raw = &quot;&quot;;
+    }
+  }
+  function commit(change) {
+    if (readError) return false;
+    const updated = {...data, entries: {...data.entries}, daysOff: [...data.daysOff]};
+    change(updated);
+    const json = JSON.stringify(updated);
+    try {
+      const status = writeValue(S.monthKey(catalog.active, month), raw, json);
+      if (status === 2) {
+        readMonth();
+        drawHome();
+        tell(&quot;기록이 변경되었어요. 금액을 다시 확인해 주세요.&quot;);
+        editor.confirming = false;
+        closeSheet();
+        return false;
+      }
+      if (status !== 1) throw Error(&quot;save&quot;);
+      data = updated;
+      raw = json;
+      return true;
+    } catch (_) {
+      const message = &quot;저장하지 못했어요. 다시 눌러 주세요.&quot;;
+      if (editor?.off || editor?.confirming) tell(message);
+      else note(message, true);
+      return false;
+    }
+  }
+  function tell(text) {
+    clearTimeout(toastTimer);
+    put(&quot;toast&quot;, text);
+    setHidden(&quot;toast&quot;, false);
+    toastTimer = setTimeout(() =&gt; setHidden(&quot;toast&quot;, true), 2300);
+  }
+  function moneyReadout(id, numericText, smallAt) {
+    const node = el(id);
+    const digits = document.createElement(&quot;span&quot;);
+    digits.textContent = S.group(numericText);
+    const unit = document.createElement(&quot;span&quot;);
+    unit.className = &quot;amount-unit&quot;;
+    unit.textContent = &quot;원&quot;;
+    node.replaceChildren(digits, unit);
+    node.classList.toggle(&quot;small&quot;, digits.textContent.length &gt; smallAt);
+  }
+  function drawHome() {
+    stats = S.summary(month, data, today);
+    const hasGoal = data.goal !== null;
+    const achieved = hasGoal &amp;&amp; stats.actual &gt;= data.goal;
+    put(&quot;month-title&quot;, S.monthTitle(month));
+    setHidden(&quot;this-month&quot;, month === today.slice(0, 7));
+    el(&quot;prev-month&quot;).disabled = month &lt;= &quot;1900-01&quot;;
+    el(&quot;next-month&quot;).disabled = month &gt;= &quot;9999-12&quot;;
+    put(&quot;load-error&quot;, catalogError ? &quot;지점 목록을 열지 못했어요. 앱을 다시 열어 주세요.&quot; :
+      readError ? &quot;이 지점의 월 기록을 열지 못했어요. 앱을 다시 열어 주세요.&quot; : &quot;&quot;);
+    setHidden(&quot;load-error&quot;, !readError);
+    for (const id of [&quot;edit-goal&quot;, &quot;start-goal&quot;, &quot;quick-entry&quot;, &quot;calculator&quot;]) el(id).disabled = !!readError;
+    el(&quot;edit-goal&quot;).querySelector(&quot;span&quot;).textContent = hasGoal ? &quot;목표 수정&quot; : &quot;목표 설정&quot;;
+    put(&quot;hero-label&quot;, hasGoal ? &quot;목표까지 남은 금액&quot; : &quot;월 매출 목표&quot;);
+    setHidden(&quot;edit-goal&quot;, !hasGoal);
+    setHidden(&quot;start-goal&quot;, hasGoal);
+    setHidden(&quot;hero-value&quot;, !hasGoal);
+    if (hasGoal) moneyReadout(&quot;hero-value&quot;, stats.remaining, 12);
+    const progress = hasGoal ? stats.actual / data.goal * 100 : 0;
+    el(&quot;progress&quot;).value = Math.min(100, progress);
+    const percentage = progress &gt; 999 ? &quot;999%+&quot; : (progress &gt;= 100 ? Math.floor(progress) : Math.floor(progress * 10) / 10) + &quot;%&quot;;
+    put(&quot;percent&quot;, hasGoal ? percentage : &quot;—&quot;);
+    put(&quot;goal-total&quot;, hasGoal ? S.won(data.goal) : &quot;미설정&quot;);
+    put(&quot;sales-total&quot;, S.won(stats.actual));
+    put(&quot;daily-label&quot;, &quot;하루 평균 필요 매출&quot;);
+    let detail = &quot;남은 미입력 영업일 &quot; + stats.open.length + &quot;일&quot;;
+    let amount = stats.average === null ? &quot;—&quot; : S.won(stats.average);
+    if (!hasGoal) detail = &quot;월 목표를 설정하면 표시돼요&quot;;
+    else if (achieved) {
+      detail = stats.actual &gt; data.goal ? &quot;월 목표 &quot; + S.won(stats.actual - data.goal) + &quot; 초과 달성&quot; : &quot;월 목표를 달성했어요&quot;;
+      amount = &quot;0원&quot;;
+    } else if (!stats.open.length) {
+      detail = &quot;배분할 영업일이 없어요&quot;;
+    }
+    put(&quot;daily-detail&quot;, detail);
+    put(&quot;daily-value&quot;, amount);
+    el(&quot;daily-value&quot;).classList.toggle(&quot;small&quot;, amount.length &gt; 12);
+    drawCalendar();
+    const key = quickDay();
+    const prefix = key === today ? &quot;오늘&quot; : S.dateTitle(key).split(&quot; &quot;).slice(0, 2).join(&quot; &quot;);
+    el(&quot;quick-entry&quot;).querySelector(&quot;span&quot;).textContent = prefix + (data.daysOff.includes(key) ? &quot; 쉬는 날 변경&quot; : &quot; 매출 &quot; + (S.has(data, key) ? &quot;수정&quot; : &quot;입력&quot;));
+  }
+  function quickDay() {
+    if (month === today.slice(0, 7) &amp;&amp; S.isWeekday(today)) return today;
+    return S.defaultDay(stats.days, today) || S.defaultDay(S.weekdays(month), today);
+  }
+  function blankCell() {
+    const node = document.createElement(&quot;div&quot;);
+    node.className = &quot;blank&quot;;
+    node.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+    return node;
+  }
+  function drawCalendar() {
+    const frame = document.createDocumentFragment();
+    const weekends = el(&quot;show-weekends&quot;).checked;
+    const visible = weekends ? stats.calendarDays : stats.calendarDays.filter(S.isWeekday);
+    el(&quot;calendar&quot;).classList.toggle(&quot;weekdays-only&quot;, !weekends);
+    for (let i = weekends ? 0 : 1; i &lt; S.weekday(visible[0]); i++) frame.append(blankCell());
+    const holidayItems = [];
+    for (const day of stats.calendarDays) {
+      const name = S.holiday(day);
+      if (name) {
+        const item = document.createElement(&quot;span&quot;);
+        item.textContent = Number(day.slice(-2)) + &quot;일 &quot; + name;
+        holidayItems.push(item);
+      }
+    }
+    const list = el(&quot;month-holidays&quot;);
+    list.replaceChildren(...holidayItems);
+    list.hidden = !holidayItems.length;
+    const coverage = KoreaHolidays.coverage(Number(month.slice(0,4)));
+    setHidden(&quot;holiday-coverage&quot;, coverage === &quot;published&quot;);
+    put(&quot;holiday-coverage&quot;, coverage === &quot;projected&quot; ? &quot;현행 규정으로 계산한 정기 공휴일 예상 일정입니다.&quot; :
+      coverage === &quot;unavailable&quot; ? &quot;이 연도는 공휴일 이름 자료가 없습니다.&quot; : &quot;&quot;);
+    for (const day of visible) {
+      const recorded = S.has(data, day);
+      const dow = S.weekday(day);
+      const name = S.holiday(day);
+      const weekend = dow === 0 || dow === 6;
+      const off = data.daysOff.includes(day);
+      const planned = Object.prototype.hasOwnProperty.call(stats.plan, day);
+      const value = recorded ? data.entries[day] : stats.plan[day];
+      const button = document.createElement(&quot;button&quot;);
+      button.dataset.day = day;
+      button.className = &quot;day &quot; + (recorded ? &quot;actual&quot; : planned ? &quot;plan&quot; : &quot;empty&quot;) +
+        (day === today ? &quot; today&quot; : &quot;&quot;) + (day &lt; today &amp;&amp; !recorded ? &quot; past&quot; : &quot;&quot;);
+      if (name || dow === 0) button.classList.add(&quot;red-day&quot;);
+      else if (dow === 6) button.classList.add(&quot;blue-day&quot;);
+      if (weekend) button.dataset.rest = name || (dow === 0 ? &quot;일요일&quot; : &quot;토요일&quot;);
+      if (off) button.classList.add(&quot;off-day&quot;);
+      button.disabled = !!readError;
+      if (day === today) button.setAttribute(&quot;aria-current&quot;, &quot;date&quot;);
+      const label = S.dateTitle(day) + (name ? &quot;, &quot; + name : &quot;&quot;) +
+        (off ? &quot;, 쉬는 날&quot; : &quot;&quot;) + &quot;, &quot; + (recorded ? &quot;입력한 매출 &quot; + S.won(value) :
+        off || weekend ? &quot;매출 목표 배분 제외&quot; : planned ? &quot;예상 필요 매출 &quot; + S.won(value) : &quot;매출 미입력&quot;);
+      button.setAttribute(&quot;aria-label&quot;, (day === today ? &quot;오늘, &quot; : &quot;&quot;) + label);
+      button.title = label;
+      const number = document.createElement(&quot;span&quot;);
+      number.className = &quot;day-number&quot;;
+      number.textContent = String(Number(day.slice(-2)));
+      button.append(number);
+      if (name) {
+        const holidayLabel = document.createElement(&quot;span&quot;);
+        holidayLabel.className = &quot;day-holiday&quot;;
+        holidayLabel.textContent = name.startsWith(&quot;대체공휴일&quot;) ? &quot;대체휴일&quot; : name.includes(&quot;선거&quot;) ? &quot;선거일&quot; :
+          name.includes(&quot;설날 &quot;) ? &quot;설 연휴&quot; : name.includes(&quot;추석 &quot;) ? &quot;추석 연휴&quot; : name.split(&quot; · &quot;)[0];
+        button.append(holidayLabel);
+      }
+      if (off) {
+        const badge = document.createElement(&quot;span&quot;);
+        badge.className = &quot;off-label&quot;;
+        badge.textContent = &quot;쉬는 날&quot;;
+        button.append(badge);
+      }
+      if (recorded || planned) {
+        const amount = document.createElement(&quot;span&quot;);
+        amount.className = &quot;day-value&quot;;
+        const text = S.cellAmount(value, weekends);
+        for (const part of text.split(&quot;,&quot;)) {
+          if (amount.hasChildNodes()) amount.append(&quot;,&quot;, document.createElement(&quot;wbr&quot;));
+          amount.append(part);
+        }
+        amount.classList.toggle(&quot;dense&quot;, text.length &gt; 7);
+        button.append(amount);
+      } else if (!off &amp;&amp; !weekend) {
+        const empty = document.createElement(&quot;span&quot;);
+        empty.className = &quot;day-value&quot;;
+        empty.textContent = &quot;—&quot;;
+        button.append(empty);
+      }
+      frame.append(button);
+    }
+    for (let i = S.weekday(visible[visible.length - 1]); i &lt; (weekends ? 6 : 5); i++) frame.append(blankCell());
+    el(&quot;days&quot;).replaceChildren(frame);
+  }
+  function goMonth(next) {
+    if (next &lt; &quot;1900-01&quot; || next &gt; &quot;9999-12&quot;) return;
+    month = next;
+    readMonth();
+    drawHome();
+  }
+  function refreshDay() {
+    const next = S.localDate(new Date());
+    if (next === today) return;
+    const followed = !editor &amp;&amp; !branchMode &amp;&amp; month === today.slice(0, 7);
+    today = next;
+    if (followed) goMonth(next.slice(0, 7));
+    else drawHome();
+  }
+  function openSheet(mode, day) {
+    if (readError || editor || branchMode) return;
+    const initial = mode === &quot;goal&quot; ? data.goal : mode === &quot;day&quot; &amp;&amp; S.has(data, day) ? data.entries[day] : null;
+    editor = {mode, day, expr: initial === null ? &quot;&quot; : String(initial), replaceDigits: initial !== null,
+      seed: null, solved: null, formula: &quot;&quot;, confirming: false, off: mode === &quot;day&quot; &amp;&amp; data.daysOff.includes(day)};
+    put(&quot;sheet-title&quot;, mode === &quot;goal&quot; ? &quot;월 목표 설정&quot; : mode === &quot;calc&quot; ? &quot;매출 계산기&quot; : initial === null ? &quot;매출 입력&quot; : &quot;매출 수정&quot;);
+    const dateText = mode === &quot;day&quot; ? S.dateTitle(day) + (S.holiday(day) ? &quot; · &quot; + S.holiday(day) : &quot;&quot;) : S.monthTitle(month);
+    put(&quot;sheet-kicker&quot;, activeBranch().name + &quot; · &quot; + dateText);
+    setHidden(&quot;day-off-wrap&quot;, mode !== &quot;day&quot;);
+    el(&quot;day-off&quot;).checked = editor.off;
+    setHidden(&quot;choose-date-wrap&quot;, mode !== &quot;calc&quot;);
+    if (mode === &quot;calc&quot;) {
+      const select = el(&quot;choose-date&quot;);
+      select.replaceChildren(...stats.days.map(date =&gt; new Option(S.dateTitle(date), date)));
+      if (!stats.days.length) select.add(new Option(&quot;영업일 없음&quot;, &quot;&quot;));
+      select.value = day || &quot;&quot;;
+      select.disabled = !stats.days.length;
+    }
+    const presets = mode === &quot;goal&quot; ? [100000, 1000000, 10000000] : [10000, 50000, 100000];
+    el(&quot;presets&quot;).replaceChildren(...presets.map(value =&gt; {
+      const button = document.createElement(&quot;button&quot;);
+      button.dataset.add = String(value);
+      button.textContent = &quot;+&quot; + S.group(value / 10000) + &quot;만&quot;;
+      button.setAttribute(&quot;aria-label&quot;, S.won(value) + &quot; 더하기&quot;);
+      return button;
+    }));
+    setHidden(&quot;sheet-controls&quot;, false);
+    setHidden(&quot;delete-confirm&quot;, true);
+    setHidden(&quot;delete-entry&quot;, !(mode === &quot;day&quot; &amp;&amp; initial !== null));
+    showModal(&quot;shade&quot;, &quot;close-sheet&quot;);
+    drawEditor();
+  }
+  function showModal(shadeId, focusId) {
+    lastFocus = document.activeElement;
+    setHidden(shadeId, false);
+    document.body.classList.add(&quot;sheet-open&quot;);
+    el(focusId).focus({preventScroll: true});
+    el(&quot;home&quot;).inert = true;
+    el(&quot;home&quot;).setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+    el(shadeId).querySelector(&quot;.sheet&quot;).scrollTop = 0;
+  }
+  function closeSheet() {
+    if (!editor &amp;&amp; !branchMode) return false;
+    if (editor?.confirming) {
+      confirmDelete(false);
+      return true;
+    }
+    setHidden(branchMode ? &quot;branch-shade&quot; : &quot;shade&quot;, true);
+    editor = null;
+    branchMode = null;
+    document.body.classList.remove(&quot;sheet-open&quot;);
+    el(&quot;home&quot;).inert = false;
+    el(&quot;home&quot;).removeAttribute(&quot;aria-hidden&quot;);
+    let target = lastFocus;
+    if (target &amp;&amp; !target.isConnected &amp;&amp; target.dataset.day) {
+      target = el(&quot;days&quot;).querySelector(&#x27;[data-day=&quot;&#x27; + target.dataset.day + &#x27;&quot;]&#x27;);
+    }
+    if (target &amp;&amp; target.isConnected) target.focus({preventScroll: true});
+    return true;
+  }
+  function displayedExpression(expression = editor.expr, seed = editor.seed) {
+    const operand = seed &amp;&amp; seed.d !== 1n ? &quot;(&quot; + seed.n + &quot;÷&quot; + seed.d + &quot;)&quot; : String(seed?.n ?? 0);
+    return S.group(expression.replace(&quot;@&quot;, operand))
+      .replace(/([+×÷])/g, &quot; $1 &quot;).replace(/(\d)\s*-/g, &quot;$1 − &quot;);
+  }
+  function result() { return editor.solved || S.evaluate(editor.expr, editor.seed); }
+  function baseline() {
+    if (editor.mode === &quot;goal&quot;) return data.goal === null ? &quot;남은 영업일에 나눌 월 목표 금액&quot; : &quot;현재 월 목표 &quot; + S.won(data.goal);
+    if (!editor.day) return &quot;달력에서 쉬는 날을 해제하면 매출을 저장할 수 있어요&quot;;
+    if (S.has(data, editor.day)) return &quot;현재 저장된 매출 &quot; + S.won(data.entries[editor.day]);
+    if (Object.prototype.hasOwnProperty.call(stats.plan, editor.day)) return &quot;이날 예상 필요액 &quot; + S.won(stats.plan[editor.day]);
+    return &quot;이 날짜에 저장된 매출이 없어요&quot;;
+  }
+  function note(text, error) {
+    put(&quot;calc-note&quot;, text);
+    el(&quot;calc-note&quot;).classList.toggle(&quot;error&quot;, !!error);
+    el(&quot;calc-note&quot;).classList.toggle(&quot;forecast-ink&quot;, !error &amp;&amp; text.startsWith(&quot;이날 예상 필요액&quot;));
+    el(&quot;calc-note&quot;).classList.toggle(&quot;actual-ink&quot;, !error &amp;&amp; text.startsWith(&quot;현재 저장된 매출&quot;));
+  }
+  function drawEditor() {
+    const isDay = editor.mode === &quot;day&quot;;
+    const wasOff = isDay &amp;&amp; data.daysOff.includes(editor.day);
+    for (const id of [&quot;readout&quot;, &quot;presets&quot;, &quot;keypad&quot;]) setHidden(id, editor.off);
+    setHidden(&quot;off-note&quot;, !editor.off);
+    setHidden(&quot;delete-entry&quot;, !isDay || !S.has(data, editor.day) || wasOff !== editor.off);
+    if (isDay) put(&quot;sheet-title&quot;, editor.off ? &quot;쉬는 날 설정&quot; : S.has(data, editor.day) ? &quot;매출 수정&quot; : &quot;매출 입력&quot;);
+    if (editor.off) {
+      const amountText = S.has(data, editor.day) ? &quot;입력한 매출 &quot; + S.won(data.entries[editor.day]) + &quot;은 누적 매출에 포함돼요.&quot; : &quot;&quot;;
+      put(&quot;off-note&quot;, &quot;이 날짜를 예상 필요 매출 배분에서 제외해요.&quot; + (amountText ? &quot; &quot; + amountText : &quot;&quot;));
+      put(&quot;save&quot;, wasOff ? &quot;쉬는 날로 설정됨&quot; : &quot;쉬는 날 저장&quot;);
+      el(&quot;save&quot;).disabled = wasOff;
+      return;
+    }
+    const opEnd = operators.test(editor.expr);
+    const rightSide = editor.solved ? editor.formula + &quot; =&quot; : displayedExpression();
+    const showFormula = !!editor.solved || /[.@+×÷-]/.test(editor.expr);
+    put(&quot;expr-line&quot;, showFormula ? rightSide : editor.mode === &quot;goal&quot; ? &quot;월 목표 금액&quot; : &quot;입력 금액&quot;);
+    el(&quot;expr-line&quot;).scrollLeft = el(&quot;expr-line&quot;).scrollWidth;
+    let shown = 0n, message = baseline(), error = false, allowed = false;
+    if (editor.expr) {
+      try {
+        if (opEnd) {
+          shown = S.rounded(S.evaluate(editor.expr.slice(0, -1), editor.seed));
+          message = &quot;다음 숫자를 입력하세요&quot;;
+        } else {
+          const f = result();
+          const amount = S.rounded(f);
+          shown = amount;
+          allowed = f.n &gt;= 0n &amp;&amp; amount &lt;= max &amp;&amp; (editor.mode !== &quot;goal&quot; || amount &gt; 0n);
+          if (f.n &lt; 0n) { message = &quot;매출과 목표는 0원 이상으로 저장할 수 있어요&quot;; error = true; }
+          else if (amount &gt; max) { message = &quot;저장 가능한 최대 금액은 &quot; + S.won(S.MAX_AMOUNT) + &quot;이에요&quot;; error = true; }
+          else if (editor.mode === &quot;goal&quot; &amp;&amp; amount === 0n) message = &quot;월 목표는 1원 이상 입력해 주세요&quot;;
+          else if (f.n % f.d !== 0n) message = S.won(amount) + &quot;으로 반올림해 저장해요&quot;;
+        }
+      } catch (err) { shown = null; message = err.message; error = true; }
+    }
+    if (shown === null) put(&quot;number-line&quot;, &quot;—&quot;);
+    else moneyReadout(&quot;number-line&quot;, shown, 12);
+    put(&quot;won-reading&quot;, editor.expr &amp;&amp; shown !== null ? S.wonInUnits(shown) : &quot;&quot;);
+    const scheduleOnly = wasOff &amp;&amp; (!editor.expr || (editor.replaceDigits &amp;&amp; !editor.solved));
+    if (scheduleOnly) message = &quot;저장하면 이 날짜를 영업일로 계산해요&quot;;
+    note(message, error);
+    put(&quot;save&quot;, scheduleOnly ? &quot;영업일로 저장&quot; : editor.mode === &quot;goal&quot; ? &quot;월 목표 저장&quot; : S.has(data, editor.day) ? &quot;매출 수정 저장&quot; : &quot;매출 저장&quot;);
+    el(&quot;save&quot;).disabled = (!allowed &amp;&amp; !scheduleOnly) || (editor.mode === &quot;calc&quot; &amp;&amp; !editor.day);
+  }
+  function resetExpression() {
+    Object.assign(editor, {expr: &quot;&quot;, replaceDigits: false, seed: null, solved: null, formula: &quot;&quot;});
+  }
+  function useResult(value, formula) {
+    Object.assign(editor, {expr: &quot;@&quot;, seed: value, solved: value, formula, replaceDigits: true});
+  }
+  function press(key) {
+    if (!editor || editor.off || editor.confirming) return;
+    if (key === &quot;C&quot;) resetExpression();
+    else if (key === &quot;back&quot;) {
+      if (editor.solved) {
+        editor.expr = String(S.rounded(editor.solved));
+        editor.seed = null;
+      }
+      editor.solved = null;
+      editor.formula = &quot;&quot;;
+      editor.replaceDigits = false;
+      editor.expr = editor.expr.slice(0, -1);
+      if (editor.expr === &quot;-&quot;) editor.expr = &quot;&quot;;
+    } else if (key === &quot;=&quot;) {
+      if (!editor.expr || editor.solved) return;
+      try { const formula = displayedExpression(); useResult(result(), formula); }
+      catch (e) { note(e.message, true); return; }
+    } else if (/^[+\-×÷]$/.test(key)) {
+      if (!editor.expr) {
+        if (key !== &quot;-&quot;) return;
+        editor.expr = &quot;0&quot;;
+      }
+      if (editor.expr.length &gt;= 140) { note(&quot;계산 결과를 먼저 눌러 주세요.&quot;, true); return; }
+      editor.replaceDigits = false;
+      editor.solved = null;
+      editor.formula = &quot;&quot;;
+      editor.expr = editor.expr.replace(/[+\-×÷]$/, &quot;&quot;) + key;
+    } else if (/^(?:\d|00|\.)$/.test(key)) {
+      if (editor.replaceDigits) resetExpression();
+      const operand = (editor.expr.match(/\d*\.?\d*$/) || [&quot;&quot;])[0];
+      if (key === &quot;.&quot; &amp;&amp; operand.includes(&quot;.&quot;)) return;
+      let next = operand + key;
+      if (next.startsWith(&quot;.&quot;)) next = &quot;0&quot; + next;
+      next = next.replace(/^0+(?=\d)/, &quot;&quot;);
+      const [whole, fraction = &quot;&quot;] = next.split(&quot;.&quot;);
+      const prefix = editor.expr.slice(0, editor.expr.length - operand.length);
+      if (whole.length &gt; 12 || fraction.length &gt; 8 || prefix.length + next.length &gt; 145) {
+        note(&quot;숫자는 정수 12자리, 소수 8자리까지 입력할 수 있어요.&quot;, true);
+        return;
+      }
+      // A lone retained result after deleting its operator behaves like an ordinary number.
+      if (prefix === &quot;@&quot;) {
+        editor.expr = next;
+        editor.seed = null;
+      } else editor.expr = prefix + next;
+    }
+    drawEditor();
+  }
+  function addPreset(value) {
+    if (!editor || editor.off || editor.confirming) return;
+    try {
+      const base = editor.expr ? result() : S.evaluate(&quot;0&quot;);
+      const sum = S.evaluate(&quot;@+&quot; + value, base);
+      useResult(sum, displayedExpression(&quot;@+&quot; + value, base));
+      drawEditor();
+    } catch (e) { note(e.message, true); }
+  }
+  function save() {
+    if (!editor || editor.confirming || el(&quot;save&quot;).disabled) return;
+    const {mode, day, off} = editor;
+    let amount = null;
+    if (!off &amp;&amp; editor.expr) {
+      try { amount = Number(S.rounded(result())); } catch (_) { return; }
+      if (!S.validAmount(amount) || (mode === &quot;goal&quot; &amp;&amp; amount === 0)) return;
+    }
+    if (!commit(record =&gt; {
+      if (mode === &quot;goal&quot;) record.goal = amount;
+      else {
+        if (mode === &quot;day&quot;) {
+          record.daysOff = record.daysOff.filter(date =&gt; date !== day);
+          if (off) record.daysOff = [...record.daysOff, day].sort();
+        }
+        if (amount !== null) record.entries[day] = amount;
+      }
+    })) return;
+    const message = off ? &quot;쉬는 날로 저장했어요&quot; : mode === &quot;goal&quot; ? &quot;월 목표를 저장했어요&quot; :
+      el(&quot;save&quot;).textContent === &quot;영업일로 저장&quot; ? &quot;영업일로 변경했어요&quot; : S.dateTitle(day).split(&quot; &quot;).slice(0, 2).join(&quot; &quot;) + &quot; 매출을 저장했어요&quot;;
+    drawHome();
+    closeSheet();
+    tell(message);
+  }
+  function confirmDelete(show) {
+    editor.confirming = show;
+    setHidden(&quot;delete-confirm&quot;, !show);
+    setHidden(&quot;sheet-controls&quot;, show);
+    if (show) { el(&quot;confirm-delete&quot;).scrollIntoView({block: &quot;nearest&quot;}); el(&quot;cancel-delete&quot;).focus({preventScroll: true}); }
+    else el(&quot;delete-entry&quot;).focus({preventScroll: true});
+  }
+  el(&quot;prev-month&quot;).addEventListener(&quot;click&quot;, () =&gt; goMonth(S.shiftMonth(month, -1)));
+  el(&quot;next-month&quot;).addEventListener(&quot;click&quot;, () =&gt; goMonth(S.shiftMonth(month, 1)));
+  el(&quot;this-month&quot;).addEventListener(&quot;click&quot;, () =&gt; goMonth(today.slice(0, 7)));
+  el(&quot;edit-goal&quot;).addEventListener(&quot;click&quot;, () =&gt; openSheet(&quot;goal&quot;, null));
+  el(&quot;start-goal&quot;).addEventListener(&quot;click&quot;, () =&gt; openSheet(&quot;goal&quot;, null));
+  el(&quot;quick-entry&quot;).addEventListener(&quot;click&quot;, () =&gt; openSheet(&quot;day&quot;, quickDay()));
+  el(&quot;calculator&quot;).addEventListener(&quot;click&quot;, () =&gt; openSheet(&quot;calc&quot;, S.defaultDay(stats.days, today)));
+  el(&quot;show-weekends&quot;).addEventListener(&quot;change&quot;, drawCalendar);
+  el(&quot;branch-select&quot;).addEventListener(&quot;change&quot;, e =&gt; updateBranches({...catalog, active: e.target.value}));
+  el(&quot;add-branch&quot;).addEventListener(&quot;click&quot;, () =&gt; openBranch(&quot;add&quot;));
+  el(&quot;rename-branch&quot;).addEventListener(&quot;click&quot;, () =&gt; openBranch(&quot;rename&quot;));
+  el(&quot;close-branch&quot;).addEventListener(&quot;click&quot;, closeSheet);
+  el(&quot;branch-shade&quot;).addEventListener(&quot;click&quot;, e =&gt; { if (e.target === el(&quot;branch-shade&quot;)) closeSheet(); });
+  el(&quot;branch-name&quot;).addEventListener(&quot;input&quot;, checkBranchName);
+  el(&quot;branch-form&quot;).addEventListener(&quot;submit&quot;, saveBranch);
+  el(&quot;day-off&quot;).addEventListener(&quot;change&quot;, e =&gt; { editor.off = e.target.checked; drawEditor(); });
+  el(&quot;days&quot;).addEventListener(&quot;click&quot;, e =&gt; {
+    const b = e.target.closest(&quot;[data-day]&quot;);
+    if (!b) return;
+    if (b.dataset.rest) { tell(b.dataset.rest + &quot; · 예상 매출을 배분하지 않는 날이에요&quot;); return; }
+    openSheet(&quot;day&quot;, b.dataset.day);
+  });
+  el(&quot;choose-date&quot;).addEventListener(&quot;change&quot;, e =&gt; { editor.day = e.target.value; drawEditor(); });
+  el(&quot;presets&quot;).addEventListener(&quot;click&quot;, e =&gt; { const b = e.target.closest(&quot;[data-add]&quot;); if (b) addPreset(b.dataset.add); });
+  el(&quot;keypad&quot;).addEventListener(&quot;click&quot;, e =&gt; { const b = e.target.closest(&quot;[data-key]&quot;); if (b) press(b.dataset.key); });
+  el(&quot;close-sheet&quot;).addEventListener(&quot;click&quot;, closeSheet);
+  el(&quot;shade&quot;).addEventListener(&quot;click&quot;, e =&gt; { if (e.target === el(&quot;shade&quot;)) closeSheet(); });
+  el(&quot;save&quot;).addEventListener(&quot;click&quot;, save);
+  el(&quot;delete-entry&quot;).addEventListener(&quot;click&quot;, () =&gt; confirmDelete(true));
+  el(&quot;cancel-delete&quot;).addEventListener(&quot;click&quot;, () =&gt; confirmDelete(false));
+  el(&quot;confirm-delete&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    if (!commit(record =&gt; { delete record.entries[editor.day]; })) return;
+    editor.confirming = false;
+    drawHome(); closeSheet(); tell(&quot;매출 기록을 삭제했어요&quot;);
+  });
+  document.addEventListener(&quot;keydown&quot;, e =&gt; {
+    if (!editor &amp;&amp; !branchMode) return;
+    if (e.key === &quot;Escape&quot;) { e.preventDefault(); closeSheet(); return; }
+    if (e.key === &quot;Tab&quot;) {
+      const pane = el(branchMode ? &quot;branch-shade&quot; : &quot;shade&quot;);
+      const buttons = [...pane.querySelectorAll(&quot;button,select,input&quot;)].filter(node =&gt; node.offsetWidth &gt; 0 &amp;&amp; !node.disabled);
+      const edge = e.shiftKey ? buttons[0] : buttons[buttons.length - 1];
+      if (document.activeElement === edge) { e.preventDefault(); (e.shiftKey ? buttons[buttons.length - 1] : buttons[0]).focus(); }
+      return;
+    }
+    if (branchMode || e.isComposing || e.target.tagName === &quot;SELECT&quot; || e.target.tagName === &quot;INPUT&quot; || e.ctrlKey || e.altKey || e.metaKey || editor.confirming) return;
+    const map = {&quot;*&quot;:&quot;×&quot;, &quot;/&quot;:&quot;÷&quot;, &quot;Backspace&quot;:&quot;back&quot;, &quot;Delete&quot;:&quot;C&quot;};
+    const key = map[e.key] || e.key;
+    if (/^(?:[\d.+×÷=-]|back|C)$/.test(key)) { e.preventDefault(); press(key); }
+  });
+  window.closeSalesSheet = closeSheet;
+  window.refreshDay = refreshDay;
+  document.addEventListener(&quot;visibilitychange&quot;, () =&gt; { if (!document.hidden) refreshDay(); });
+  setInterval(refreshDay, 45000);
+  readBranches();
+  readMonth();
+  drawHome();
+})();
+
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></section>
+    <aside class="actions" aria-label="예시 조작">
+      <section class="card">
+        <h2><span id="sample-branch">경산점</span> · 12월 15일 예시 매출</h2><p class="amount">320,000<small>원</small></p>
+        <dl><div><dt>저장 전 하루 필요액</dt><dd id="before">200,000원</dd></div><div><dt>저장 후 하루 필요액</dt><dd id="after">190,000원</dd></div></dl>
+        <button type="button" class="control fill" id="fill">예시 금액 채우기 <span aria-hidden="true">→</span></button>
+        <p class="hint">앱 화면에서 저장을 누르면 이 지점에 반영됩니다.</p>
+      </section>
+      <div class="tools"><button type="button" class="control" id="read-amount">한글 금액 보기</button><button type="button" class="control red" id="lunar"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M4 11h16"/></svg>설 연휴 보기</button><button type="button" class="control" id="reset"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg>예시 처음으로</button></div>
+    </aside>
+  </main>
+  <span id="preview-status" class="sr" aria-live="polite"></span>
+  <script>
+    (() => {
+      const screen = document.getElementById("app-screen");
+      const source = screen.srcdoc;
+      function command(action) {
+        if (window.innerWidth <= 780) screen.scrollIntoView({block:"center"});
+        screen.focus();
+        screen.contentWindow.postMessage({channel:"haru-preview", action}, "*");
+      }
+      document.getElementById("fill").onclick = () => command("fill");
+      document.getElementById("read-amount").onclick = () => command("calculator");
+      document.getElementById("lunar").onclick = () => command("lunar");
+      document.getElementById("reset").onclick = () => command("reset");
+      if (location.hash === "#calculator") {
+        window.addEventListener("load", () => command("calculator"), {once:true});
+      }
+      window.addEventListener("message", e => {
+        if (e.source !== screen.contentWindow) return;
+        if (e.data?.channel === "haru-reset") {
+          screen.srcdoc = source;
+          document.getElementById("preview-status").textContent = "예시를 처음 상태로 되돌렸습니다.";
+          return;
+        }
+        if (e.data?.channel !== "haru-totals") return;
+        document.getElementById("sample-branch").textContent = e.data.branch;
+        for (const id of ["before","after"]) {
+          const value = e.data[id];
+          document.getElementById(id).textContent = Number.isSafeInteger(value) ? value.toLocaleString("ko-KR") + "원" : "—";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
